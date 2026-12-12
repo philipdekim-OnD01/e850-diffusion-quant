@@ -1,5 +1,9 @@
 # rp5-diffusion-quant
 
+> **Exynos 850 포트 (이 포크, 브랜치 `feature/exynos850`)**: 같은 SDXS-512 파이프라인을 Samsung Exynos 850(WinLink E850-96, Cortex-A55 × 8, Debian 12)에서 돌린다.
+> 설치와 실행은 [e850/README.md](e850/README.md), 보드 실측 정보는 [docs/E850_SYSTEM_INFO.md](docs/E850_SYSTEM_INFO.md), 포팅 과정과 원본 코드 분석은 [docs/E850_PORTING_GUIDE.md](docs/E850_PORTING_GUIDE.md).
+> 아래 내용은 원본 저자(김태경)의 Raspberry Pi 5 문서이며 고치지 않았다.
+
 Quantized text-to-image diffusion (SDXS-512, one step, 512 × 512) on a Raspberry Pi 5 CPU with 2 GB of RAM.
 A PC does ONNX export, calibration, quantization and evaluation; the Pi runs inference with only `onnxruntime`, `numpy`, `tokenizers` and `pillow`.
 Experiment plan: [PLAN.md](PLAN.md).

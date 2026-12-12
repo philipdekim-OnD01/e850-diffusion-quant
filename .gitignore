@@ -1,6 +1,8 @@
 __pycache__/
 models/
-results/
+results/*
+!results/e850/
+results/e850/eval/*/
 eval/
 *.onnx
 *.onnx.data
@@ -10,3 +12,4 @@ logs/
 out/
 photos/
 results_pi/
+e850/isa_probe/isa_probe

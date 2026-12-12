@@ -1,0 +1,9 @@
+# Files the board needs for the final E850 configuration (paths relative to the repo root).
+# Experiments add their own lists (E850_FILES=e850/files-exp.txt).
+models/sdxs/meta.json
+models/sdxs/tokenizer
+models/sdxs/text_encoder/model.dyn-int8.onnx
+models/sdxs/text_encoder/model.dyn-int8.json
+models/sdxs/unet/model.int8-mixed-xup2sc.onnx
+models/sdxs/unet/model.int8-mixed-xup2sc.json
+models/sdxs/vae_decoder/model.onnx

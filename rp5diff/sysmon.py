@@ -1,4 +1,4 @@
-"""Memory, temperature and throttling probes (Raspberry Pi; also runs on other Linux/macOS/Windows hosts)."""
+"""Memory, temperature and throttling probes (Raspberry Pi, Exynos 850; also runs on other Linux/macOS/Windows hosts)."""
 from __future__ import annotations
 
 import os
@@ -7,6 +7,7 @@ import subprocess
 import sys
 import threading
 import time
+from pathlib import Path
 
 try:
     import psutil
@@ -36,13 +37,25 @@ def peak_rss_mb() -> float:
         return float("nan")
 
 
-def cpu_temp_c() -> float | None:
-    """SoC temperature (°C) from thermal_zone0 (the CPU on the Pi)."""
+def _read(path) -> str | None:
     try:
-        with open("/sys/class/thermal/thermal_zone0/temp") as f:
-            return int(f.read().strip()) / 1000.0
-    except (OSError, ValueError):
+        with open(path) as f:
+            return f.read().strip()
+    except OSError:
         return None
+
+
+def cpu_temp_c() -> float | None:
+    """Hottest CPU thermal zone (°C): cpu-thermal on the Pi, LITTLE0/LITTLE1 on the Exynos 850; else thermal_zone0."""
+    temps = []
+    for z in sorted(Path("/sys/class/thermal").glob("thermal_zone*")):
+        kind, t = (_read(z / "type") or "").lower(), _read(z / "temp")
+        if t and any(k in kind for k in ("cpu", "little", "big", "mid")):
+            temps.append(int(t) / 1000.0)
+    if temps:
+        return max(temps)
+    t = _read("/sys/class/thermal/thermal_zone0/temp")
+    return int(t) / 1000.0 if t else None
 
 
 def cpu_freq_mhz() -> float | None:
@@ -62,7 +75,21 @@ def throttled() -> str | None:
         out = subprocess.run(["vcgencmd", "get_throttled"], capture_output=True, text=True, timeout=2).stdout
         return out.strip().split("=")[-1] or None
     except (OSError, subprocess.SubprocessError):
+        return cpufreq_cooling()
+
+
+def cpufreq_cooling() -> str | None:
+    """Without vcgencmd (e.g. Exynos 850): "0x0" if no thermal-cpufreq cooling device has changed state since boot
+    (stats/total_trans) and none is active now, else "trans=a,b state=c,d"; None if there are no such devices."""
+    devs = [d for d in sorted(Path("/sys/class/thermal").glob("cooling_device*"))
+            if (_read(d / "type") or "").startswith("thermal-cpufreq")]
+    if not devs:
         return None
+    trans = [_read(d / "stats" / "total_trans") or "?" for d in devs]
+    state = [_read(d / "cur_state") or "?" for d in devs]
+    if all(v == "0" for v in trans + state):
+        return "0x0"
+    return f"trans={','.join(trans)} state={','.join(state)}"
 
 
 def system_info() -> dict:

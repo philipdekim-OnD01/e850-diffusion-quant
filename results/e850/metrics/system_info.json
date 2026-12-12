@@ -1,0 +1,287 @@
+{
+  "uname": "Linux e850-96 5.10.157-00010-g3b6b9ca51034-dirty #12 SMP PREEMPT Sun Nov 1 01:36:28 UTC 2026 aarch64 ",
+  "os_release": "PRETTY_NAME=\"Debian GNU/Linux 12 (bookworm)\"\nNAME=\"Debian GNU/Linux\"\nVERSION_ID=\"12\"\nVERSION=\"12 (bookworm)\"\nVERSION_CODENAME=bookworm\nID=debian\nHOME_URL=\"https://www.debian.org/\"\nSUPPORT_URL=\"https://www.debian.org/support\"\nBUG_REPORT_URL=\"https://bugs.debian.org/\"",
+  "board": "Samsung ERD3830 board based on EXYNOS3830",
+  "kernel_cmdline": "stack_depot_disable=on kasan.stacktrace=off kvm-arm.mode=protected cgroup_disable=pressure cgroup.memory=nokmem console=ttySAC0,115200n8 keep_bootcon earlycon=exynos4210,mmio32,0x13820000 cpuidle.off=1 panic=0 fbcon=font:TER16x32 vt.default_red=0,170,0,170,0,170,0,255,85,255,85,255,85,255,85,255 vt.default_grn=0,0,170,85,0,0,170,255,85,85,255,255,85,85,255,255 vt.default_blu=0,0,0,0,170,170,170,255,85,85,85,85,255,255,255,255 clocksource=arch_sys_counter clk_ignore_unused printk.devkmsg=on log_buf_len=1M loglevel=8 ignore_loglevel firmware_class.path=/lib/firmware cgroup_disable=cpu root=PARTLABEL=userdata printk.devkmsg=on androidboot.bootreason=reboot revision=0x2  androidboot.serialno=<redacted> androidboot.serialno=<redacted>",
+  "cpu": {
+    "cpu_count": 8,
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "cpu_part": [
+      "0xd05"
+    ],
+    "features_kernel": [
+      "fp",
+      "asimd",
+      "evtstrm",
+      "aes",
+      "pmull",
+      "sha1",
+      "sha2",
+      "crc32",
+      "atomics",
+      "fphp",
+      "asimdhp",
+      "cpuid",
+      "asimdrdm",
+      "lrcpc",
+      "dcpop"
+    ],
+    "has": {
+      "asimd": true,
+      "asimddp": false,
+      "fphp": true,
+      "asimdhp": true,
+      "i8mm": false,
+      "bf16": false,
+      "sve": false
+    },
+    "features_identical_on_all_cpus": true,
+    "online": "0-7"
+  },
+  "cpufreq": [
+    {
+      "related_cpus": "0 1 2 3",
+      "scaling_governor": "schedutil",
+      "scaling_cur_freq": "1586000",
+      "scaling_min_freq": "546000",
+      "scaling_max_freq": "1586000",
+      "cpuinfo_min_freq": "546000",
+      "cpuinfo_max_freq": "2002000",
+      "scaling_available_frequencies": "546000 650000 806000 949000 1053000 1157000 1300000 1456000 1586000 1742000 1846000 2002000",
+      "scaling_available_governors": "energy_aware conservative powersave performance schedutil",
+      "policy": "policy0"
+    },
+    {
+      "related_cpus": "4 5 6 7",
+      "scaling_governor": "schedutil",
+      "scaling_cur_freq": "1586000",
+      "scaling_min_freq": "546000",
+      "scaling_max_freq": "1586000",
+      "cpuinfo_min_freq": "546000",
+      "cpuinfo_max_freq": "2002000",
+      "scaling_available_frequencies": "546000 650000 806000 949000 1053000 1157000 1300000 1456000 1586000 1742000 1846000 2002000",
+      "scaling_available_governors": "energy_aware conservative powersave performance schedutil",
+      "policy": "policy4"
+    }
+  ],
+  "thermal": {
+    "zones": [
+      {
+        "zone": "thermal_zone0",
+        "type": "LITTLE0",
+        "temp_c": 90.0,
+        "policy": "step_wise",
+        "trips": [
+          {
+            "temp_c": 20.0,
+            "type": "active"
+          },
+          {
+            "temp_c": 76.0,
+            "type": "active"
+          },
+          {
+            "temp_c": 81.0,
+            "type": "active"
+          },
+          {
+            "temp_c": 86.0,
+            "type": "active"
+          },
+          {
+            "temp_c": 91.0,
+            "type": "active"
+          },
+          {
+            "temp_c": 96.0,
+            "type": "active"
+          },
+          {
+            "temp_c": 101.0,
+            "type": "active"
+          },
+          {
+            "temp_c": 115.0,
+            "type": "hot"
+          }
+        ]
+      },
+      {
+        "zone": "thermal_zone1",
+        "type": "LITTLE1",
+        "temp_c": 89.0,
+        "policy": "step_wise",
+        "trips": [
+          {
+            "temp_c": 20.0,
+            "type": "active"
+          },
+          {
+            "temp_c": 76.0,
+            "type": "active"
+          },
+          {
+            "temp_c": 81.0,
+            "type": "active"
+          },
+          {
+            "temp_c": 86.0,
+            "type": "active"
+          },
+          {
+            "temp_c": 91.0,
+            "type": "active"
+          },
+          {
+            "temp_c": 96.0,
+            "type": "active"
+          },
+          {
+            "temp_c": 101.0,
+            "type": "active"
+          },
+          {
+            "temp_c": 115.0,
+            "type": "hot"
+          }
+        ]
+      },
+      {
+        "zone": "thermal_zone2",
+        "type": "G3D",
+        "temp_c": 80.0,
+        "policy": "step_wise",
+        "trips": [
+          {
+            "temp_c": 20.0,
+            "type": "active"
+          },
+          {
+            "temp_c": 76.0,
+            "type": "active"
+          },
+          {
+            "temp_c": 81.0,
+            "type": "active"
+          },
+          {
+            "temp_c": 86.0,
+            "type": "active"
+          },
+          {
+            "temp_c": 91.0,
+            "type": "active"
+          },
+          {
+            "temp_c": 96.0,
+            "type": "active"
+          },
+          {
+            "temp_c": 101.0,
+            "type": "active"
+          },
+          {
+            "temp_c": 115.0,
+            "type": "hot"
+          }
+        ]
+      }
+    ],
+    "cooling": [
+      {
+        "dev": "cooling_device0",
+        "type": "thermal-cpufreq-0",
+        "cur_state": "3",
+        "max_state": "11",
+        "total_trans": "9618"
+      },
+      {
+        "dev": "cooling_device1",
+        "type": "thermal-cpufreq-1",
+        "cur_state": "3",
+        "max_state": "11",
+        "total_trans": "5466"
+      }
+    ],
+    "throttled": "trans=9618,5466 state=3,3"
+  },
+  "memory": {
+    "mem_total_mib": 3559,
+    "mem_available_mib": 683,
+    "swap_total_mib": 1779,
+    "swap_free_mib": 1677,
+    "cma_total_mib": 236,
+    "swaps": [
+      [
+        "/dev/zram0",
+        "partition",
+        "1822592",
+        "104960"
+      ]
+    ]
+  },
+  "disk_root_gib": 39.4,
+  "gpu": {
+    "dev_mali": [
+      "/dev/mali0"
+    ],
+    "dri": [
+      "/dev/dri/by-path",
+      "/dev/dri/card0"
+    ],
+    "sysfs": "/sys/devices/platform/11500000.mali",
+    "gpuinfo": "Mali-G52 1 cores r0p0 0x7212",
+    "dvfs_table": "1001000 865000 754000 598000 433000 377000",
+    "clock_khz": "0",
+    "npu_dev": [],
+    "pm_qos_nodes": [
+      "aud_throughput",
+      "bus_throughput",
+      "cam_throughput",
+      "device_throughput",
+      "display_throughput",
+      "dnc_throughput",
+      "dsp_throughput",
+      "intcam_throughput",
+      "mfc_throughput",
+      "npu_throughput",
+      "tnr_throughput"
+    ]
+  },
+  "runtime": {
+    "python": "3.11.2",
+    "onnxruntime": "1.32.0",
+    "providers": [
+      "AzureExecutionProvider",
+      "CPUExecutionProvider"
+    ]
+  },
+  "isa_probe": {
+    "0": "HWCAP=0x19fff HWCAP2=0x0\nID_AA64ISAR0_EL1(sanitized)=0x0000000010211120 DP=0\nsdot   SIGILL\nfp16   executes\ni8mm   SIGILL\nbf16   SIGILL\nsve    SIGILL",
+    "4": "HWCAP=0x19fff HWCAP2=0x0\nID_AA64ISAR0_EL1(sanitized)=0x0000000010211120 DP=0\nsdot   SIGILL\nfp16   executes\ni8mm   SIGILL\nbf16   SIGILL\nsve    SIGILL",
+    "7": "HWCAP=0x19fff HWCAP2=0x0\nID_AA64ISAR0_EL1(sanitized)=0x0000000010211120 DP=0\nsdot   SIGILL\nfp16   executes\ni8mm   SIGILL\nbf16   SIGILL\nsve    SIGILL"
+  },
+  "loadavg": "8.25 6.15 3.84 8/379 21612",
+  "top_processes": [
+    "PID %CPU   RSS PSR COMMAND",
+    "  20103  553 1553624 4 python",
+    "  21613  100  3460   6 ps",
+    "   6196 87.6 32928   6 python3",
+    "  21576 49.0 43880   6 python",
+    "   2927 13.4 194312  5 Xorg",
+    "    697  2.6 72032   0 systemd-journal",
+    "  21564  2.3  7728   5 sshd",
+    "   1132  2.1 39080   6 python3",
+    "    705  1.5 35624   3 journalctl",
+    "   2337  1.1 21852   0 python3",
+    "    635  0.9  1432   7 awk"
+  ]
+}
