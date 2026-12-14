@@ -1,0 +1,26 @@
+# e850/files.txt plus the models of the E850 experiments (docs/E850_OPTIMIZATION.md)
+models/sdxs/meta.json
+models/sdxs/tokenizer
+models/sdxs/text_encoder/model.dyn-int8.onnx
+models/sdxs/text_encoder/model.onnx
+models/sdxs/text_encoder/model.fp16.onnx
+models/sdxs/text_encoder/model.int4.onnx
+models/sdxs/text_encoder/model.int4g.onnx
+models/sdxs/unet/model.onnx
+models/sdxs/unet/model.int8-mixed-xup2sc.onnx
+models/sdxs/unet/model.int8-full.onnx
+models/sdxs/unet/model.int8-mixed.onnx
+models/sdxs/unet/model.int8-full-xup2sc.onnx
+models/sdxs/unet/model.int8-mixed-split.onnx
+models/sdxs/unet/model.int8-full-split.onnx
+models/sdxs/vae_decoder/model.onnx
+models/sdxs/vae_decoder/model.fp16.onnx
+models/sdxs/vae_decoder/model.int8-full.onnx
+models/sdxs/unet/model.int8-full-split.json
+models/sdxs/unet/model.int8-full-xup2sc.json
+models/sdxs/unet/model.int8-full.json
+models/sdxs/unet/model.int8-mixed-split.json
+models/sdxs/unet/model.int8-mixed-xup2sc.json
+models/sdxs/unet/model.int8-mixed.json
+models/sdxs/vae_decoder/model.int8-full.json
+models/sdxs/text_encoder/model.dyn-int8.json

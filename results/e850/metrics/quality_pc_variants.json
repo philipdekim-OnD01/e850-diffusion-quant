@@ -1,0 +1,80 @@
+{
+  "reference": "results/e850/eval_pc_variants/fp32",
+  "images": 48,
+  "variants": {
+    "ref": {
+      "dir": "results/e850/eval_pc_variants/fp32",
+      "clip": 34.00104431311289
+    },
+    "int8-mixed-xup2sc": {
+      "dir": "results/e850/eval_pc_variants/int8-mixed-xup2sc",
+      "psnr": 14.124504339623007,
+      "ssim": 0.4188748588260853,
+      "lpips": 0.38946177437901497,
+      "clip": 34.08376030127207
+    },
+    "int8-full": {
+      "dir": "results/e850/eval_pc_variants/int8-full",
+      "psnr": 10.863661917111498,
+      "ssim": 0.12995308933219896,
+      "lpips": 0.6284193508327007,
+      "clip": 29.698859532674152
+    },
+    "int8-mixed": {
+      "dir": "results/e850/eval_pc_variants/int8-mixed",
+      "psnr": 11.468112692909244,
+      "ssim": 0.15518453881509686,
+      "lpips": 0.6073229052126408,
+      "clip": 30.80162223180135
+    },
+    "int8-full-xup2sc": {
+      "dir": "results/e850/eval_pc_variants/int8-full-xup2sc",
+      "psnr": 13.079203204834954,
+      "ssim": 0.33820412272233474,
+      "lpips": 0.4754295622309049,
+      "clip": 33.530938029289246
+    },
+    "int8-mixed-split": {
+      "dir": "results/e850/eval_pc_variants/int8-mixed-split",
+      "psnr": 14.103179554319055,
+      "ssim": 0.41268075011170935,
+      "lpips": 0.39701145825286704,
+      "clip": 34.02194575468699
+    },
+    "int8-full-split": {
+      "dir": "results/e850/eval_pc_variants/int8-full-split",
+      "psnr": 13.043190328149848,
+      "ssim": 0.3307958219478511,
+      "lpips": 0.4808034294595321,
+      "clip": 33.458544532457985
+    },
+    "vae-fp16": {
+      "dir": "results/e850/eval_pc_variants/vae-fp16",
+      "psnr": 62.816924213500094,
+      "ssim": 0.9997719759021594,
+      "lpips": 1.9635715527025848e-05,
+      "clip": 33.99595900376638
+    },
+    "vae-int8": {
+      "dir": "results/e850/eval_pc_variants/vae-int8",
+      "psnr": 34.61662255070077,
+      "ssim": 0.9526202970746415,
+      "lpips": 0.01904594715839873,
+      "clip": 34.037328600883484
+    },
+    "te-fp16": {
+      "dir": "results/e850/eval_pc_variants/te-fp16",
+      "psnr": 51.93727752279985,
+      "ssim": 0.9991126037023143,
+      "lpips": 0.0002827453429290472,
+      "clip": 33.9952521721522
+    },
+    "te-dynint8": {
+      "dir": "results/e850/eval_pc_variants/te-dynint8",
+      "psnr": 18.163151061226984,
+      "ssim": 0.6456174067644692,
+      "lpips": 0.19637340369323888,
+      "clip": 33.72651815414429
+    }
+  }
+}

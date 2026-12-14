@@ -1,0 +1,2 @@
+A futuristic semiconductor fabrication factory in Seoul
+seed 0, 8 threads on CPUs 0-6 (no taskset), engine ncnn, text encoder ncnn/text.ncnn.param

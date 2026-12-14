@@ -22,9 +22,11 @@ if [ "${1:-}" = --fetch ]; then
   exit 0
 fi
 
-# 1) code: files git tracks or would track, without results/; plus the ISA probe binary if it was built
+# 1) code: files git tracks or would track, without results/; plus the static probe binaries that were built
 { git ls-files -co --exclude-standard -z | grep -zv '^results/'
-  [ -f e850/isa_probe/isa_probe ] && printf 'e850/isa_probe/isa_probe\0'; } \
+  for b in e850/isa_probe/isa_probe e850/microbench/stream e850/microbench/peak; do
+    if [ -f "$b" ]; then printf '%s\0' "$b"; fi
+  done; } \
   | COPYFILE_DISABLE=1 tar --no-xattrs -czf - --null -T - | ssh_b "mkdir -p $E850_DIR && tar -xzf - -C $E850_DIR"
 echo "code -> $E850_HOST:$E850_DIR"
 
@@ -46,5 +48,5 @@ echo "models up to date ($FILES)"
 
 if [ "${1:-}" = --run ]; then
   shift
-  ssh_b "cd $E850_DIR && bash $(printf '%q ' "$@")"
+  ssh_b "cd $E850_DIR && ${RUN_ENV:-} bash $(printf '%q ' "$@")"  # RUN_ENV: NAME=value words for the board side
 fi

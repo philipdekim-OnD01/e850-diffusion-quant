@@ -1,0 +1,44 @@
+# 2026-12-14T14:12:07+00:00 e850/microbench/ilp (md5 521c8ae6), 1 thread on CPU4, uncapped. Same instructions in different orders;
+# inline asm, so the order written is the order issued. Cycles from a chain of dependent 1-cycle adds.
+clock from add chain: 1992 MHz
+fp32 fmla, 1 chain                            64.00 cyc/iter   1.00 MAC/cycle  0.28 instr/cycle
+fp32 fmla, 2 chains                           31.99 cyc/iter   2.00 MAC/cycle  0.56 instr/cycle
+fp32 fmla, 4 chains                           17.00 cyc/iter   3.77 MAC/cycle  1.06 instr/cycle
+fp32 fmla, 8 chains                           17.00 cyc/iter   3.76 MAC/cycle  1.06 instr/cycle
+fp32 fmla, 16 chains                          17.00 cyc/iter   3.77 MAC/cycle  1.06 instr/cycle
+fp16 fmla, 1 chain                            63.99 cyc/iter   2.00 MAC/cycle  0.28 instr/cycle
+fp16 fmla, 2 chains                           32.00 cyc/iter   4.00 MAC/cycle  0.56 instr/cycle
+fp16 fmla, 4 chains                           17.00 cyc/iter   7.53 MAC/cycle  1.06 instr/cycle
+fp16 fmla, 8 chains                           17.00 cyc/iter   7.53 MAC/cycle  1.06 instr/cycle
+fp16 fmla, 16 chains                          17.00 cyc/iter   7.53 MAC/cycle  1.06 instr/cycle
+fp16 fmla by element, 8 chains, no load       17.00 cyc/iter   7.53 MAC/cycle  1.06 instr/cycle
+  + 4 x ldr q (128-bit load)                  25.00 cyc/iter   5.12 MAC/cycle  0.88 instr/cycle
+  + 4 x (ldr d + ldr x + ins)                 36.99 cyc/iter   3.46 MAC/cycle  0.81 instr/cycle
+  + 4 x (ldr d + ldr x, ins 3 fmla later)     29.00 cyc/iter   4.41 MAC/cycle  1.03 instr/cycle
+  + 4 x ldr d (64-bit load, half the data)    20.99 cyc/iter   6.10 MAC/cycle  1.05 instr/cycle
+fp32 fmla, 8 chains, 1.0001 x 0.9999          17.00 cyc/iter   3.77 MAC/cycle  1.06 instr/cycle
+fp32 peak.c loop: 8 fmla, v1/v0 sources        9.00 cyc/iter   3.56 MAC/cycle  1.11 instr/cycle
+fp32 peak.c registers, 16 fmla per iter       17.00 cyc/iter   3.77 MAC/cycle  1.06 instr/cycle
+fp32 v16/v17 sources, 8 fmla per iter          9.00 cyc/iter   3.56 MAC/cycle  1.11 instr/cycle
+fp32 peak.c loop at word 0 of a 64 B line      9.00 cyc/iter   3.56 MAC/cycle  1.11 instr/cycle
+  word 1                                       9.00 cyc/iter   3.56 MAC/cycle  1.11 instr/cycle
+  word 2                                       9.00 cyc/iter   3.56 MAC/cycle  1.11 instr/cycle
+  word 3                                       9.00 cyc/iter   3.56 MAC/cycle  1.11 instr/cycle
+  word 4                                       9.00 cyc/iter   3.55 MAC/cycle  1.11 instr/cycle
+  word 5                                       9.00 cyc/iter   3.56 MAC/cycle  1.11 instr/cycle
+  word 6                                       9.00 cyc/iter   3.56 MAC/cycle  1.11 instr/cycle
+  word 7                                       9.00 cyc/iter   3.56 MAC/cycle  1.11 instr/cycle
+  word 8                                       9.00 cyc/iter   3.56 MAC/cycle  1.11 instr/cycle
+  word 9                                       9.00 cyc/iter   3.56 MAC/cycle  1.11 instr/cycle
+  word 10                                      9.00 cyc/iter   3.56 MAC/cycle  1.11 instr/cycle
+  word 11                                      9.00 cyc/iter   3.56 MAC/cycle  1.11 instr/cycle
+  word 12                                      9.00 cyc/iter   3.56 MAC/cycle  1.11 instr/cycle
+  word 13                                      9.00 cyc/iter   3.56 MAC/cycle  1.11 instr/cycle
+  word 14                                      9.00 cyc/iter   3.56 MAC/cycle  1.11 instr/cycle
+  word 15                                      9.00 cyc/iter   3.56 MAC/cycle  1.11 instr/cycle
+int8 smull,sadalp paired (naive)              49.00 cyc/iter   1.31 MAC/cycle  0.37 instr/cycle
+int8 smull x8 then sadalp x8 (scheduled)      24.99 cyc/iter   2.56 MAC/cycle  0.72 instr/cycle
+int8 smull,smlal2,sadalp paired               56.99 cyc/iter   2.25 MAC/cycle  0.46 instr/cycle
+int8 smull x8, smlal2 x8, sadalp x8           33.00 cyc/iter   3.88 MAC/cycle  0.79 instr/cycle
+clock from add chain (end): 1992 MHz
+# pmic 0

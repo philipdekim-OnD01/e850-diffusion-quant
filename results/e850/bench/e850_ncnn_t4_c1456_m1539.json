@@ -1,0 +1,385 @@
+{
+  "tag": "e850_ncnn_t4_c1456_m1539",
+  "system": {
+    "machine": "aarch64",
+    "platform": "Linux-5.10.157-00010-g3b6b9ca51034-dirty-aarch64-with-glibc2.36",
+    "python": "3.11.2",
+    "cpu_count": 8,
+    "board": "Samsung ERD3830 board based on EXYNOS3830",
+    "ram_total_gb": 3.73,
+    "ram_available_gb": 2.94,
+    "swap_total_gb": 1.87,
+    "onnxruntime": "1.32.0"
+  },
+  "perf_to_wall": 1797120495.7358346,
+  "config": {
+    "steps": 1,
+    "guidance_scale": 0.0,
+    "sampler": "euler",
+    "seed": 0,
+    "control_scale": null,
+    "threads": 4,
+    "low_mem": true,
+    "arena": false,
+    "opt_level": "all",
+    "prompt": "a photo of an astronaut riding a horse on mars"
+  },
+  "files": {
+    "text_encoder": {
+      "path": "models/sdxs/ncnn/text.ncnn.param",
+      "mb": 246.43
+    },
+    "unet": {
+      "path": "models/sdxs/ncnn/unet.ncnn.param",
+      "mb": 631.93
+    },
+    "vae_decoder": {
+      "path": "models/sdxs/ncnn/vae.ncnn.param",
+      "mb": 2.46
+    }
+  },
+  "load": {
+    "text_encoder": 1.178,
+    "unet": 13.398,
+    "vae_decoder": 0.052
+  },
+  "summary": {
+    "step_median_s": 6.7185345939997205,
+    "step_min_s": 6.67420281700015,
+    "step_max_s": 6.860785378999935,
+    "unet_total_s": 6.7185345939997205,
+    "text_s": 0.7392684629999167,
+    "vae_s": 1.6385162724996007,
+    "total_s": 9.103839202999097,
+    "load_s": 14.628,
+    "rss_loaded_mb": 84.750336,
+    "peak_rss_mb": 1824.178176,
+    "peak_text_mb": 702.906368,
+    "peak_unet_mb": 1824.178176,
+    "peak_vae_mb": 683.958272,
+    "temp_start_c": 57.0,
+    "temp_max_c": 62.0,
+    "throttled": "0x0"
+  },
+  "runs": [
+    {
+      "warmup": true,
+      "text_encode": 0.7422414659995411,
+      "unet_steps": [
+        6.72320012199998
+      ],
+      "unet_total": 6.72320012199998,
+      "vae_decode": 1.6556270060000315,
+      "total_wo_load": 9.121068593999553,
+      "total": 24.612444168000366,
+      "load": {
+        "text_encoder": 1.1782786889998533,
+        "unet": 13.397632841999439,
+        "vae_decoder": 0.051925099000072805
+      },
+      "peak_rss_mb": {
+        "text": 434.393088,
+        "unet": 1812.905984,
+        "vae": 633.81504
+      },
+      "temp_c": 62.0,
+      "freq_mhz": 1456.0,
+      "marks": {
+        "start": 4199.0618906,
+        "text_end": 4201.161337693,
+        "unet_end": 4221.863796615,
+        "end": 4223.674334768
+      }
+    },
+    {
+      "warmup": false,
+      "text_encode": 0.7272076379995269,
+      "unet_steps": [
+        6.705578313999467
+      ],
+      "unet_total": 6.705578313999467,
+      "vae_decode": 1.652969468000265,
+      "total_wo_load": 9.08575541999926,
+      "total": 23.79311030000008,
+      "load": {
+        "text_encoder": 0.9469952590006869,
+        "unet": 12.949323505000393,
+        "vae_decoder": 0.05147676100023091
+      },
+      "peak_rss_mb": {
+        "text": 664.461312,
+        "unet": 1824.178176,
+        "vae": 586.91584
+      },
+      "temp_c": 60.0,
+      "freq_mhz": 1456.0,
+      "marks": {
+        "start": 4243.678518798,
+        "text_end": 4245.451430641,
+        "unet_end": 4265.670921335,
+        "end": 4267.471629098
+      }
+    },
+    {
+      "warmup": false,
+      "text_encode": 0.7395526760001303,
+      "unet_steps": [
+        6.682024124000236
+      ],
+      "unet_total": 6.682024124000236,
+      "vae_decode": 1.6420786929993483,
+      "total_wo_load": 9.063655492999715,
+      "total": 23.617682131000038,
+      "load": {
+        "text_encoder": 0.953928411000561,
+        "unet": 12.791780929000197,
+        "vae_decoder": 0.052104498000517196
+      },
+      "peak_rss_mb": {
+        "text": 617.558016,
+        "unet": 1817.16992,
+        "vae": 587.01824
+      },
+      "temp_c": 59.0,
+      "freq_mhz": 1446.757,
+      "marks": {
+        "start": 4287.47792066,
+        "text_end": 4289.27002259,
+        "unet_end": 4309.30526967,
+        "end": 4311.095602791
+      }
+    },
+    {
+      "warmup": false,
+      "text_encode": 0.7287843189997147,
+      "unet_steps": [
+        6.690271118000055
+      ],
+      "unet_total": 6.690271118000055,
+      "vae_decode": 1.6349538519998532,
+      "total_wo_load": 9.054009288999623,
+      "total": 23.482472102999964,
+      "load": {
+        "text_encoder": 0.9345704769993972,
+        "unet": 12.695695735999834,
+        "vae_decoder": 0.05218431100001908
+      },
+      "peak_rss_mb": {
+        "text": 617.930752,
+        "unet": 1820.09856,
+        "vae": 623.005696
+      },
+      "temp_c": 58.0,
+      "freq_mhz": 1456.0,
+      "marks": {
+        "start": 4331.102882232,
+        "text_end": 4332.868805148,
+        "unet_end": 4352.799744733,
+        "end": 4354.585354335
+      }
+    },
+    {
+      "warmup": false,
+      "text_encode": 0.7437647630003994,
+      "unet_steps": [
+        6.67420281700015
+      ],
+      "unet_total": 6.67420281700015,
+      "vae_decode": 1.590339467999911,
+      "total_wo_load": 9.00830704800046,
+      "total": 23.516456130000734,
+      "load": {
+        "text_encoder": 0.9586916630005362,
+        "unet": 12.830037860999255,
+        "vae_decoder": 0.051626124999529566
+      },
+      "peak_rss_mb": {
+        "text": 653.918208,
+        "unet": 1820.950528,
+        "vae": 683.958272
+      },
+      "temp_c": 59.0,
+      "freq_mhz": 1456.0,
+      "marks": {
+        "start": 4374.59960421,
+        "text_end": 4376.402031232,
+        "unet_end": 4396.404172645,
+        "end": 4398.11606034
+      }
+    },
+    {
+      "warmup": false,
+      "text_encode": 0.7262086679993445,
+      "unet_steps": [
+        6.781340839999757
+      ],
+      "unet_total": 6.781340839999757,
+      "vae_decode": 1.614373477999834,
+      "total_wo_load": 9.121922985998935,
+      "total": 23.54766184900018,
+      "load": {
+        "text_encoder": 0.9542095739998331,
+        "unet": 12.744747130999713,
+        "vae_decoder": 0.05179901500014239
+      },
+      "peak_rss_mb": {
+        "text": 618.348544,
+        "unet": 1819.418624,
+        "vae": 681.558016
+      },
+      "temp_c": 58.0,
+      "freq_mhz": 1456.0,
+      "marks": {
+        "start": 4418.182869874,
+        "text_end": 4419.962600915,
+        "unet_end": 4439.995018621,
+        "end": 4441.730531723
+      }
+    },
+    {
+      "warmup": false,
+      "text_encode": 0.7533800889996201,
+      "unet_steps": [
+        6.701436346000264
+      ],
+      "unet_total": 6.701436346000264,
+      "vae_decode": 1.6162150049995034,
+      "total_wo_load": 9.071031439999388,
+      "total": 23.394474242999422,
+      "load": {
+        "text_encoder": 0.9573060059992713,
+        "unet": 12.618092099999558,
+        "vae_decoder": 0.05174213499958569
+      },
+      "peak_rss_mb": {
+        "text": 618.55744,
+        "unet": 1820.8768,
+        "vae": 610.148352
+      },
+      "temp_c": 58.0,
+      "freq_mhz": 1456.0,
+      "marks": {
+        "start": 4461.799280895,
+        "text_end": 4463.611308295,
+        "unet_end": 4483.456823153,
+        "end": 4485.193755138
+      }
+    },
+    {
+      "warmup": false,
+      "text_encode": 0.7404062049999993,
+      "unet_steps": [
+        6.860785378999935
+      ],
+      "unet_total": 6.860785378999935,
+      "vae_decode": 1.6439965680001478,
+      "total_wo_load": 9.245188152000082,
+      "total": 22.96675171300012,
+      "load": {
+        "text_encoder": 0.938379953000549,
+        "unet": 12.030700121000336,
+        "vae_decoder": 0.05259652200038545
+      },
+      "peak_rss_mb": {
+        "text": 701.587456,
+        "unet": 1818.730496,
+        "vae": 611.00032
+      },
+      "temp_c": 58.0,
+      "freq_mhz": 1456.0,
+      "marks": {
+        "start": 4505.207411541,
+        "text_end": 4506.989125743,
+        "unet_end": 4526.405967968,
+        "end": 4528.174163254
+      }
+    },
+    {
+      "warmup": false,
+      "text_encode": 0.7349932300003275,
+      "unet_steps": [
+        6.756861964000564
+      ],
+      "unet_total": 6.756861964000564,
+      "vae_decode": 1.6312783969997326,
+      "total_wo_load": 9.123133591000624,
+      "total": 23.57694141199954,
+      "load": {
+        "text_encoder": 0.9379453729998204,
+        "unet": 12.77032043700001,
+        "vae_decoder": 0.05186571900048875
+      },
+      "peak_rss_mb": {
+        "text": 619.352064,
+        "unet": 1822.06464,
+        "vae": 611.61472
+      },
+      "temp_c": 57.0,
+      "freq_mhz": 1456.0,
+      "marks": {
+        "start": 4548.223750051,
+        "text_end": 4549.995495517,
+        "unet_end": 4570.047963644,
+        "end": 4571.800691463
+      }
+    },
+    {
+      "warmup": false,
+      "text_encode": 0.7484039250002752,
+      "unet_steps": [
+        6.731490873999974
+      ],
+      "unet_total": 6.731490873999974,
+      "vae_decode": 1.6426654590004546,
+      "total_wo_load": 9.122560258000703,
+      "total": 22.752640503000293,
+      "load": {
+        "text_encoder": 0.9395987469997635,
+        "unet": 11.931550257999334,
+        "vae_decoder": 0.052097260999289574
+      },
+      "peak_rss_mb": {
+        "text": 702.783488,
+        "unet": 1819.316224,
+        "vae": 644.99712
+      },
+      "temp_c": 58.0,
+      "freq_mhz": 546.0,
+      "marks": {
+        "start": 4591.816899848,
+        "text_end": 4593.603748158,
+        "unet_end": 4612.790958244,
+        "end": 4614.569540351
+      }
+    },
+    {
+      "warmup": false,
+      "text_encode": 0.738984249999703,
+      "unet_steps": [
+        6.734878491999552
+      ],
+      "unet_total": 6.734878491999552,
+      "vae_decode": 1.653167900999506,
+      "total_wo_load": 9.127030642998761,
+      "total": 23.25947695799914,
+      "load": {
+        "text_encoder": 0.926088088999677,
+        "unet": 12.402319552000336,
+        "vae_decoder": 0.05213860999992903
+      },
+      "peak_rss_mb": {
+        "text": 702.906368,
+        "unet": 1822.8224,
+        "vae": 615.395328
+      },
+      "temp_c": 57.0,
+      "freq_mhz": 1456.0,
+      "marks": {
+        "start": 4634.590064218,
+        "text_end": 4636.357420161,
+        "unet_end": 4656.044826594,
+        "end": 4657.849541176
+      }
+    }
+  ]
+}

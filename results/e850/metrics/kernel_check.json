@@ -1,0 +1,4369 @@
+{
+ "e850_E01_mixed_xup2sc_c1456_m1539": {
+  "text_encoder": {
+   "total_ms": 389.92,
+   "share": {
+    "int8": 0.7655,
+    "other": 0.1878,
+    "fp32": 0.0293,
+    "q/dq": 0.0174
+   },
+   "ms": {
+    "other": 73.22,
+    "q/dq": 6.77,
+    "int8": 298.49,
+    "fp32": 11.44
+   },
+   "ops": [
+    {
+     "op": "DynamicQuantizeMatMul",
+     "dtype": "float",
+     "ms": 203.59,
+     "nodes": 36,
+     "cat": "int8"
+    },
+    {
+     "op": "MatMulIntegerToFloat",
+     "dtype": "uint8",
+     "ms": 94.9,
+     "nodes": 36,
+     "cat": "int8"
+    },
+    {
+     "op": "Reshape",
+     "dtype": "float",
+     "ms": 11.65,
+     "nodes": 168,
+     "cat": "other"
+    },
+    {
+     "op": "Transpose",
+     "dtype": "float",
+     "ms": 9.76,
+     "nodes": 48,
+     "cat": "other"
+    },
+    {
+     "op": "Add",
+     "dtype": "float",
+     "ms": 9.66,
+     "nodes": 36,
+     "cat": "other"
+    },
+    {
+     "op": "Where",
+     "dtype": "bool",
+     "ms": 9.44,
+     "nodes": 12,
+     "cat": "other"
+    },
+    {
+     "op": "QuickGelu",
+     "dtype": "float",
+     "ms": 8.72,
+     "nodes": 12,
+     "cat": "other"
+    },
+    {
+     "op": "LayerNormalization",
+     "dtype": "float",
+     "ms": 8.43,
+     "nodes": 24,
+     "cat": "other"
+    },
+    {
+     "op": "DynamicQuantizeLinear",
+     "dtype": "float",
+     "ms": 6.77,
+     "nodes": 12,
+     "cat": "q/dq"
+    },
+    {
+     "op": "Gather",
+     "dtype": "float",
+     "ms": 6.3,
+     "nodes": 1,
+     "cat": "other"
+    },
+    {
+     "op": "FusedMatMul",
+     "dtype": "float",
+     "ms": 5.88,
+     "nodes": 12,
+     "cat": "fp32"
+    },
+    {
+     "op": "MatMul",
+     "dtype": "float",
+     "ms": 5.56,
+     "nodes": 12,
+     "cat": "fp32"
+    },
+    {
+     "op": "Softmax",
+     "dtype": "float",
+     "ms": 3.49,
+     "nodes": 12,
+     "cat": "other"
+    },
+    {
+     "op": "Reshape",
+     "dtype": "int64",
+     "ms": 3.48,
+     "nodes": 1,
+     "cat": "other"
+    },
+    {
+     "op": "IsNaN",
+     "dtype": "float",
+     "ms": 1.79,
+     "nodes": 12,
+     "cat": "other"
+    },
+    {
+     "op": "SkipLayerNormalization",
+     "dtype": "float",
+     "ms": 0.5,
+     "nodes": 1,
+     "cat": "other"
+    }
+   ]
+  },
+  "unet": {
+   "total_ms": 8142.34,
+   "share": {
+    "int8": 0.8404,
+    "other": 0.0734,
+    "fp32": 0.0621,
+    "q/dq": 0.0241,
+    "cast": 0.0
+   },
+   "ms": {
+    "other": 598.03,
+    "cast": 0.07,
+    "fp32": 505.25,
+    "q/dq": 195.89,
+    "int8": 6843.1
+   },
+   "ops": [
+    {
+     "op": "QLinearConv",
+     "dtype": "int8",
+     "ms": 4898.34,
+     "nodes": 40,
+     "cat": "int8"
+    },
+    {
+     "op": "QGemm",
+     "dtype": "int8",
+     "ms": 1546.01,
+     "nodes": 24,
+     "cat": "int8"
+    },
+    {
+     "op": "QLinearMatMul",
+     "dtype": "int8",
+     "ms": 394.22,
+     "nodes": 36,
+     "cat": "int8"
+    },
+    {
+     "op": "MatMul",
+     "dtype": "float",
+     "ms": 171.04,
+     "nodes": 12,
+     "cat": "fp32"
+    },
+    {
+     "op": "FusedConv",
+     "dtype": "float",
+     "ms": 165.32,
+     "nodes": 2,
+     "cat": "fp32"
+    },
+    {
+     "op": "FusedMatMul",
+     "dtype": "float",
+     "ms": 133.94,
+     "nodes": 12,
+     "cat": "fp32"
+    },
+    {
+     "op": "DequantizeLinear",
+     "dtype": "int8",
+     "ms": 127.3,
+     "nodes": 113,
+     "cat": "q/dq"
+    },
+    {
+     "op": "InstanceNormalization",
+     "dtype": "float",
+     "ms": 122.85,
+     "nodes": 25,
+     "cat": "other"
+    },
+    {
+     "op": "Add",
+     "dtype": "float",
+     "ms": 76.08,
+     "nodes": 71,
+     "cat": "other"
+    },
+    {
+     "op": "Mul",
+     "dtype": "float",
+     "ms": 73.78,
+     "nodes": 44,
+     "cat": "other"
+    },
+    {
+     "op": "QuantizeLinear",
+     "dtype": "float",
+     "ms": 68.59,
+     "nodes": 75,
+     "cat": "q/dq"
+    },
+    {
+     "op": "Softmax",
+     "dtype": "float",
+     "ms": 46.95,
+     "nodes": 12,
+     "cat": "other"
+    },
+    {
+     "op": "QuickGelu",
+     "dtype": "float",
+     "ms": 45.72,
+     "nodes": 21,
+     "cat": "other"
+    },
+    {
+     "op": "Transpose",
+     "dtype": "int8",
+     "ms": 44.78,
+     "nodes": 91,
+     "cat": "other"
+    },
+    {
+     "op": "Erf",
+     "dtype": "float",
+     "ms": 39.53,
+     "nodes": 6,
+     "cat": "other"
+    },
+    {
+     "op": "LayerNormalization",
+     "dtype": "float",
+     "ms": 34.93,
+     "nodes": 18,
+     "cat": "other"
+    },
+    {
+     "op": "Div",
+     "dtype": "float",
+     "ms": 27.73,
+     "nodes": 6,
+     "cat": "other"
+    },
+    {
+     "op": "Split",
+     "dtype": "float",
+     "ms": 25.1,
+     "nodes": 7,
+     "cat": "other"
+    },
+    {
+     "op": "Resize",
+     "dtype": "float",
+     "ms": 23.43,
+     "nodes": 2,
+     "cat": "other"
+    },
+    {
+     "op": "Conv",
+     "dtype": "float",
+     "ms": 17.66,
+     "nodes": 2,
+     "cat": "fp32"
+    },
+    {
+     "op": "Gemm",
+     "dtype": "float",
+     "ms": 17.29,
+     "nodes": 11,
+     "cat": "fp32"
+    },
+    {
+     "op": "Concat",
+     "dtype": "float",
+     "ms": 14.01,
+     "nodes": 7,
+     "cat": "other"
+    },
+    {
+     "op": "Transpose",
+     "dtype": "float",
+     "ms": 9.69,
+     "nodes": 7,
+     "cat": "other"
+    },
+    {
+     "op": "Reshape",
+     "dtype": "int8",
+     "ms": 8.8,
+     "nodes": 114,
+     "cat": "other"
+    },
+    {
+     "op": "QLinearConcat",
+     "dtype": "float",
+     "ms": 4.54,
+     "nodes": 1,
+     "cat": "int8"
+    },
+    {
+     "op": "Reshape",
+     "dtype": "float",
+     "ms": 3.47,
+     "nodes": 44,
+     "cat": "other"
+    },
+    {
+     "op": "Unsqueeze",
+     "dtype": "float",
+     "ms": 0.95,
+     "nodes": 9,
+     "cat": "other"
+    },
+    {
+     "op": "Unsqueeze",
+     "dtype": "int64",
+     "ms": 0.12,
+     "nodes": 1,
+     "cat": "other"
+    },
+    {
+     "op": "Cast",
+     "dtype": "int64",
+     "ms": 0.07,
+     "nodes": 1,
+     "cat": "cast"
+    },
+    {
+     "op": "Cos",
+     "dtype": "float",
+     "ms": 0.06,
+     "nodes": 1,
+     "cat": "other"
+    },
+    {
+     "op": "Sin",
+     "dtype": "float",
+     "ms": 0.06,
+     "nodes": 1,
+     "cat": "other"
+    }
+   ]
+  },
+  "vae_decoder": {
+   "total_ms": 6345.25,
+   "share": {
+    "fp32": 0.9971,
+    "other": 0.0029
+   },
+   "ms": {
+    "other": 18.62,
+    "fp32": 6326.63
+   },
+   "ops": [
+    {
+     "op": "FusedConv",
+     "dtype": "float",
+     "ms": 5129.83,
+     "nodes": 31,
+     "cat": "fp32"
+    },
+    {
+     "op": "Conv",
+     "dtype": "float",
+     "ms": 1196.8,
+     "nodes": 4,
+     "cat": "fp32"
+    },
+    {
+     "op": "Resize",
+     "dtype": "float",
+     "ms": 17.19,
+     "nodes": 3,
+     "cat": "other"
+    },
+    {
+     "op": "Sub",
+     "dtype": "float",
+     "ms": 0.9,
+     "nodes": 1,
+     "cat": "other"
+    },
+    {
+     "op": "Tanh",
+     "dtype": "float",
+     "ms": 0.23,
+     "nodes": 1,
+     "cat": "other"
+    },
+    {
+     "op": "Div",
+     "dtype": "float",
+     "ms": 0.2,
+     "nodes": 1,
+     "cat": "other"
+    },
+    {
+     "op": "Mul",
+     "dtype": "float",
+     "ms": 0.1,
+     "nodes": 1,
+     "cat": "other"
+    }
+   ]
+  }
+ },
+ "e850_E02_full_c1456_m1539": {
+  "text_encoder": {
+   "total_ms": 385.55,
+   "share": {
+    "int8": 0.7753,
+    "other": 0.1694,
+    "fp32": 0.0385,
+    "q/dq": 0.0168
+   },
+   "ms": {
+    "other": 65.33,
+    "q/dq": 6.46,
+    "int8": 298.92,
+    "fp32": 14.83
+   },
+   "ops": [
+    {
+     "op": "DynamicQuantizeMatMul",
+     "dtype": "float",
+     "ms": 222.55,
+     "nodes": 36,
+     "cat": "int8"
+    },
+    {
+     "op": "MatMulIntegerToFloat",
+     "dtype": "uint8",
+     "ms": 76.37,
+     "nodes": 36,
+     "cat": "int8"
+    },
+    {
+     "op": "Reshape",
+     "dtype": "float",
+     "ms": 11.64,
+     "nodes": 168,
+     "cat": "other"
+    },
+    {
+     "op": "Transpose",
+     "dtype": "float",
+     "ms": 10.08,
+     "nodes": 48,
+     "cat": "other"
+    },
+    {
+     "op": "Add",
+     "dtype": "float",
+     "ms": 9.45,
+     "nodes": 36,
+     "cat": "other"
+    },
+    {
+     "op": "LayerNormalization",
+     "dtype": "float",
+     "ms": 9.42,
+     "nodes": 24,
+     "cat": "other"
+    },
+    {
+     "op": "Where",
+     "dtype": "bool",
+     "ms": 9.29,
+     "nodes": 12,
+     "cat": "other"
+    },
+    {
+     "op": "QuickGelu",
+     "dtype": "float",
+     "ms": 8.63,
+     "nodes": 12,
+     "cat": "other"
+    },
+    {
+     "op": "FusedMatMul",
+     "dtype": "float",
+     "ms": 7.59,
+     "nodes": 12,
+     "cat": "fp32"
+    },
+    {
+     "op": "MatMul",
+     "dtype": "float",
+     "ms": 7.25,
+     "nodes": 12,
+     "cat": "fp32"
+    },
+    {
+     "op": "DynamicQuantizeLinear",
+     "dtype": "float",
+     "ms": 6.46,
+     "nodes": 12,
+     "cat": "q/dq"
+    },
+    {
+     "op": "Softmax",
+     "dtype": "float",
+     "ms": 4.16,
+     "nodes": 12,
+     "cat": "other"
+    },
+    {
+     "op": "IsNaN",
+     "dtype": "float",
+     "ms": 1.88,
+     "nodes": 12,
+     "cat": "other"
+    },
+    {
+     "op": "SkipLayerNormalization",
+     "dtype": "float",
+     "ms": 0.35,
+     "nodes": 1,
+     "cat": "other"
+    },
+    {
+     "op": "Gather",
+     "dtype": "float",
+     "ms": 0.31,
+     "nodes": 1,
+     "cat": "other"
+    },
+    {
+     "op": "Reshape",
+     "dtype": "int64",
+     "ms": 0.12,
+     "nodes": 1,
+     "cat": "other"
+    }
+   ]
+  },
+  "unet": {
+   "total_ms": 8284.56,
+   "share": {
+    "int8": 0.9044,
+    "other": 0.0703,
+    "q/dq": 0.0253,
+    "cast": 0.0
+   },
+   "ms": {
+    "other": 582.66,
+    "cast": 0.07,
+    "q/dq": 209.45,
+    "int8": 7492.38
+   },
+   "ops": [
+    {
+     "op": "QLinearConv",
+     "dtype": "int8",
+     "ms": 5010.5,
+     "nodes": 44,
+     "cat": "int8"
+    },
+    {
+     "op": "QGemm",
+     "dtype": "int8",
+     "ms": 1562.49,
+     "nodes": 35,
+     "cat": "int8"
+    },
+    {
+     "op": "QLinearMatMul",
+     "dtype": "int8",
+     "ms": 712.88,
+     "nodes": 60,
+     "cat": "int8"
+    },
+    {
+     "op": "QLinearSoftmax",
+     "dtype": "int8",
+     "ms": 197.44,
+     "nodes": 12,
+     "cat": "int8"
+    },
+    {
+     "op": "DequantizeLinear",
+     "dtype": "int8",
+     "ms": 123.02,
+     "nodes": 117,
+     "cat": "q/dq"
+    },
+    {
+     "op": "Mul",
+     "dtype": "float",
+     "ms": 106.63,
+     "nodes": 70,
+     "cat": "other"
+    },
+    {
+     "op": "InstanceNormalization",
+     "dtype": "float",
+     "ms": 96.11,
+     "nodes": 25,
+     "cat": "other"
+    },
+    {
+     "op": "Add",
+     "dtype": "float",
+     "ms": 87.07,
+     "nodes": 72,
+     "cat": "other"
+    },
+    {
+     "op": "QuantizeLinear",
+     "dtype": "float",
+     "ms": 86.42,
+     "nodes": 91,
+     "cat": "q/dq"
+    },
+    {
+     "op": "QuickGelu",
+     "dtype": "float",
+     "ms": 72.16,
+     "nodes": 19,
+     "cat": "other"
+    },
+    {
+     "op": "Transpose",
+     "dtype": "int8",
+     "ms": 50.81,
+     "nodes": 95,
+     "cat": "other"
+    },
+    {
+     "op": "Erf",
+     "dtype": "float",
+     "ms": 38.01,
+     "nodes": 6,
+     "cat": "other"
+    },
+    {
+     "op": "Split",
+     "dtype": "float",
+     "ms": 35.35,
+     "nodes": 7,
+     "cat": "other"
+    },
+    {
+     "op": "LayerNormalization",
+     "dtype": "float",
+     "ms": 32.97,
+     "nodes": 18,
+     "cat": "other"
+    },
+    {
+     "op": "Resize",
+     "dtype": "float",
+     "ms": 23.07,
+     "nodes": 2,
+     "cat": "other"
+    },
+    {
+     "op": "Div",
+     "dtype": "float",
+     "ms": 14.26,
+     "nodes": 6,
+     "cat": "other"
+    },
+    {
+     "op": "Reshape",
+     "dtype": "int8",
+     "ms": 9.17,
+     "nodes": 117,
+     "cat": "other"
+    },
+    {
+     "op": "QLinearConcat",
+     "dtype": "float",
+     "ms": 8.48,
+     "nodes": 2,
+     "cat": "int8"
+    },
+    {
+     "op": "Transpose",
+     "dtype": "float",
+     "ms": 7.18,
+     "nodes": 6,
+     "cat": "other"
+    },
+    {
+     "op": "Concat",
+     "dtype": "float",
+     "ms": 5.32,
+     "nodes": 6,
+     "cat": "other"
+    },
+    {
+     "op": "Reshape",
+     "dtype": "float",
+     "ms": 3.47,
+     "nodes": 41,
+     "cat": "other"
+    },
+    {
+     "op": "Unsqueeze",
+     "dtype": "int8",
+     "ms": 0.68,
+     "nodes": 9,
+     "cat": "other"
+    },
+    {
+     "op": "QLinearAdd",
+     "dtype": "int8",
+     "ms": 0.6,
+     "nodes": 1,
+     "cat": "int8"
+    },
+    {
+     "op": "Sigmoid",
+     "dtype": "float",
+     "ms": 0.15,
+     "nodes": 2,
+     "cat": "other"
+    },
+    {
+     "op": "Unsqueeze",
+     "dtype": "int64",
+     "ms": 0.13,
+     "nodes": 1,
+     "cat": "other"
+    },
+    {
+     "op": "Cast",
+     "dtype": "int64",
+     "ms": 0.07,
+     "nodes": 1,
+     "cat": "cast"
+    },
+    {
+     "op": "Sin",
+     "dtype": "float",
+     "ms": 0.06,
+     "nodes": 1,
+     "cat": "other"
+    },
+    {
+     "op": "Cos",
+     "dtype": "float",
+     "ms": 0.06,
+     "nodes": 1,
+     "cat": "other"
+    }
+   ]
+  },
+  "vae_decoder": {
+   "total_ms": 6376.64,
+   "share": {
+    "fp32": 0.9971,
+    "other": 0.0029
+   },
+   "ms": {
+    "other": 18.81,
+    "fp32": 6357.84
+   },
+   "ops": [
+    {
+     "op": "FusedConv",
+     "dtype": "float",
+     "ms": 5081.74,
+     "nodes": 31,
+     "cat": "fp32"
+    },
+    {
+     "op": "Conv",
+     "dtype": "float",
+     "ms": 1276.09,
+     "nodes": 4,
+     "cat": "fp32"
+    },
+    {
+     "op": "Resize",
+     "dtype": "float",
+     "ms": 17.45,
+     "nodes": 3,
+     "cat": "other"
+    },
+    {
+     "op": "Sub",
+     "dtype": "float",
+     "ms": 0.81,
+     "nodes": 1,
+     "cat": "other"
+    },
+    {
+     "op": "Tanh",
+     "dtype": "float",
+     "ms": 0.24,
+     "nodes": 1,
+     "cat": "other"
+    },
+    {
+     "op": "Div",
+     "dtype": "float",
+     "ms": 0.19,
+     "nodes": 1,
+     "cat": "other"
+    },
+    {
+     "op": "Mul",
+     "dtype": "float",
+     "ms": 0.12,
+     "nodes": 1,
+     "cat": "other"
+    }
+   ]
+  }
+ },
+ "e850_E05_te_fp16_c1456_m1539": {
+  "text_encoder": {
+   "total_ms": 1648.19,
+   "share": {
+    "fp16": 0.865,
+    "other": 0.1246,
+    "cast": 0.0103
+   },
+   "ms": {
+    "other": 205.39,
+    "fp16": 1425.74,
+    "cast": 17.06
+   },
+   "ops": [
+    {
+     "op": "Gemm",
+     "dtype": "float16",
+     "ms": 1419.44,
+     "nodes": 72,
+     "cat": "fp16"
+    },
+    {
+     "op": "Add",
+     "dtype": "float16",
+     "ms": 55.27,
+     "nodes": 36,
+     "cat": "other"
+    },
+    {
+     "op": "Mul",
+     "dtype": "float16",
+     "ms": 48.63,
+     "nodes": 48,
+     "cat": "other"
+    },
+    {
+     "op": "Div",
+     "dtype": "float16",
+     "ms": 23.69,
+     "nodes": 12,
+     "cat": "other"
+    },
+    {
+     "op": "Sub",
+     "dtype": "float16",
+     "ms": 17.77,
+     "nodes": 12,
+     "cat": "other"
+    },
+    {
+     "op": "LayerNormalization",
+     "dtype": "float16",
+     "ms": 14.21,
+     "nodes": 24,
+     "cat": "other"
+    },
+    {
+     "op": "Reshape",
+     "dtype": "float16",
+     "ms": 13.71,
+     "nodes": 192,
+     "cat": "other"
+    },
+    {
+     "op": "Where",
+     "dtype": "bool",
+     "ms": 9.34,
+     "nodes": 12,
+     "cat": "other"
+    },
+    {
+     "op": "Transpose",
+     "dtype": "float16",
+     "ms": 8.75,
+     "nodes": 48,
+     "cat": "other"
+    },
+    {
+     "op": "Cast",
+     "dtype": "float16",
+     "ms": 8.54,
+     "nodes": 50,
+     "cat": "cast"
+    },
+    {
+     "op": "Cast",
+     "dtype": "float",
+     "ms": 8.52,
+     "nodes": 60,
+     "cat": "cast"
+    },
+    {
+     "op": "MatMul",
+     "dtype": "float16",
+     "ms": 6.3,
+     "nodes": 24,
+     "cat": "fp16"
+    },
+    {
+     "op": "Sigmoid",
+     "dtype": "float",
+     "ms": 6.03,
+     "nodes": 12,
+     "cat": "other"
+    },
+    {
+     "op": "Exp",
+     "dtype": "float",
+     "ms": 2.69,
+     "nodes": 12,
+     "cat": "other"
+    },
+    {
+     "op": "ReduceMax",
+     "dtype": "float",
+     "ms": 1.64,
+     "nodes": 12,
+     "cat": "other"
+    },
+    {
+     "op": "ReduceSum",
+     "dtype": "float",
+     "ms": 1.43,
+     "nodes": 12,
+     "cat": "other"
+    },
+    {
+     "op": "IsNaN",
+     "dtype": "float16",
+     "ms": 1.34,
+     "nodes": 12,
+     "cat": "other"
+    },
+    {
+     "op": "SkipLayerNormalization",
+     "dtype": "float16",
+     "ms": 0.64,
+     "nodes": 1,
+     "cat": "other"
+    },
+    {
+     "op": "Reshape",
+     "dtype": "int64",
+     "ms": 0.13,
+     "nodes": 1,
+     "cat": "other"
+    },
+    {
+     "op": "Gather",
+     "dtype": "float16",
+     "ms": 0.13,
+     "nodes": 1,
+     "cat": "other"
+    }
+   ]
+  },
+  "unet": {
+   "total_ms": 8126.28,
+   "share": {
+    "int8": 0.8451,
+    "other": 0.0711,
+    "fp32": 0.0615,
+    "q/dq": 0.0222,
+    "cast": 0.0
+   },
+   "ms": {
+    "other": 577.68,
+    "cast": 0.07,
+    "fp32": 500.14,
+    "q/dq": 180.64,
+    "int8": 6867.75
+   },
+   "ops": [
+    {
+     "op": "QLinearConv",
+     "dtype": "int8",
+     "ms": 4941.76,
+     "nodes": 40,
+     "cat": "int8"
+    },
+    {
+     "op": "QGemm",
+     "dtype": "int8",
+     "ms": 1539.39,
+     "nodes": 24,
+     "cat": "int8"
+    },
+    {
+     "op": "QLinearMatMul",
+     "dtype": "int8",
+     "ms": 382.13,
+     "nodes": 36,
+     "cat": "int8"
+    },
+    {
+     "op": "MatMul",
+     "dtype": "float",
+     "ms": 160.58,
+     "nodes": 12,
+     "cat": "fp32"
+    },
+    {
+     "op": "FusedConv",
+     "dtype": "float",
+     "ms": 154.73,
+     "nodes": 2,
+     "cat": "fp32"
+    },
+    {
+     "op": "FusedMatMul",
+     "dtype": "float",
+     "ms": 142.87,
+     "nodes": 12,
+     "cat": "fp32"
+    },
+    {
+     "op": "DequantizeLinear",
+     "dtype": "int8",
+     "ms": 105.35,
+     "nodes": 113,
+     "cat": "q/dq"
+    },
+    {
+     "op": "InstanceNormalization",
+     "dtype": "float",
+     "ms": 96.8,
+     "nodes": 25,
+     "cat": "other"
+    },
+    {
+     "op": "QuantizeLinear",
+     "dtype": "float",
+     "ms": 75.29,
+     "nodes": 75,
+     "cat": "q/dq"
+    },
+    {
+     "op": "Add",
+     "dtype": "float",
+     "ms": 74.17,
+     "nodes": 71,
+     "cat": "other"
+    },
+    {
+     "op": "Mul",
+     "dtype": "float",
+     "ms": 71.47,
+     "nodes": 44,
+     "cat": "other"
+    },
+    {
+     "op": "Softmax",
+     "dtype": "float",
+     "ms": 55.67,
+     "nodes": 12,
+     "cat": "other"
+    },
+    {
+     "op": "Transpose",
+     "dtype": "int8",
+     "ms": 53.67,
+     "nodes": 91,
+     "cat": "other"
+    },
+    {
+     "op": "QuickGelu",
+     "dtype": "float",
+     "ms": 44.93,
+     "nodes": 21,
+     "cat": "other"
+    },
+    {
+     "op": "Erf",
+     "dtype": "float",
+     "ms": 36.08,
+     "nodes": 6,
+     "cat": "other"
+    },
+    {
+     "op": "LayerNormalization",
+     "dtype": "float",
+     "ms": 33.47,
+     "nodes": 18,
+     "cat": "other"
+    },
+    {
+     "op": "Split",
+     "dtype": "float",
+     "ms": 32.37,
+     "nodes": 7,
+     "cat": "other"
+    },
+    {
+     "op": "Conv",
+     "dtype": "float",
+     "ms": 25.37,
+     "nodes": 2,
+     "cat": "fp32"
+    },
+    {
+     "op": "Div",
+     "dtype": "float",
+     "ms": 23.38,
+     "nodes": 6,
+     "cat": "other"
+    },
+    {
+     "op": "Resize",
+     "dtype": "float",
+     "ms": 23.04,
+     "nodes": 2,
+     "cat": "other"
+    },
+    {
+     "op": "Gemm",
+     "dtype": "float",
+     "ms": 16.59,
+     "nodes": 11,
+     "cat": "fp32"
+    },
+    {
+     "op": "Concat",
+     "dtype": "float",
+     "ms": 9.94,
+     "nodes": 7,
+     "cat": "other"
+    },
+    {
+     "op": "Transpose",
+     "dtype": "float",
+     "ms": 9.38,
+     "nodes": 7,
+     "cat": "other"
+    },
+    {
+     "op": "Reshape",
+     "dtype": "int8",
+     "ms": 8.83,
+     "nodes": 114,
+     "cat": "other"
+    },
+    {
+     "op": "QLinearConcat",
+     "dtype": "float",
+     "ms": 4.47,
+     "nodes": 1,
+     "cat": "int8"
+    },
+    {
+     "op": "Reshape",
+     "dtype": "float",
+     "ms": 3.49,
+     "nodes": 44,
+     "cat": "other"
+    },
+    {
+     "op": "Unsqueeze",
+     "dtype": "float",
+     "ms": 0.74,
+     "nodes": 9,
+     "cat": "other"
+    },
+    {
+     "op": "Unsqueeze",
+     "dtype": "int64",
+     "ms": 0.12,
+     "nodes": 1,
+     "cat": "other"
+    },
+    {
+     "op": "Cast",
+     "dtype": "int64",
+     "ms": 0.07,
+     "nodes": 1,
+     "cat": "cast"
+    },
+    {
+     "op": "Cos",
+     "dtype": "float",
+     "ms": 0.06,
+     "nodes": 1,
+     "cat": "other"
+    },
+    {
+     "op": "Sin",
+     "dtype": "float",
+     "ms": 0.06,
+     "nodes": 1,
+     "cat": "other"
+    }
+   ]
+  },
+  "vae_decoder": {
+   "total_ms": 6455.16,
+   "share": {
+    "fp32": 0.997,
+    "other": 0.003
+   },
+   "ms": {
+    "other": 19.22,
+    "fp32": 6435.93
+   },
+   "ops": [
+    {
+     "op": "FusedConv",
+     "dtype": "float",
+     "ms": 5179.62,
+     "nodes": 31,
+     "cat": "fp32"
+    },
+    {
+     "op": "Conv",
+     "dtype": "float",
+     "ms": 1256.31,
+     "nodes": 4,
+     "cat": "fp32"
+    },
+    {
+     "op": "Resize",
+     "dtype": "float",
+     "ms": 17.88,
+     "nodes": 3,
+     "cat": "other"
+    },
+    {
+     "op": "Sub",
+     "dtype": "float",
+     "ms": 0.82,
+     "nodes": 1,
+     "cat": "other"
+    },
+    {
+     "op": "Tanh",
+     "dtype": "float",
+     "ms": 0.23,
+     "nodes": 1,
+     "cat": "other"
+    },
+    {
+     "op": "Div",
+     "dtype": "float",
+     "ms": 0.19,
+     "nodes": 1,
+     "cat": "other"
+    },
+    {
+     "op": "Mul",
+     "dtype": "float",
+     "ms": 0.1,
+     "nodes": 1,
+     "cat": "other"
+    }
+   ]
+  }
+ },
+ "e850_E05_te_int4_c1456_m1539": {
+  "text_encoder": {
+   "total_ms": 656.84,
+   "share": {
+    "int4w": 0.8799,
+    "other": 0.1017,
+    "fp32": 0.0183
+   },
+   "ms": {
+    "other": 66.82,
+    "int4w": 577.97,
+    "fp32": 12.05
+   },
+   "ops": [
+    {
+     "op": "MatMulNBits",
+     "dtype": "float",
+     "ms": 577.97,
+     "nodes": 72,
+     "cat": "int4w"
+    },
+    {
+     "op": "LayerNormalization",
+     "dtype": "float",
+     "ms": 17.64,
+     "nodes": 24,
+     "cat": "other"
+    },
+    {
+     "op": "Transpose",
+     "dtype": "float",
+     "ms": 10.61,
+     "nodes": 48,
+     "cat": "other"
+    },
+    {
+     "op": "Add",
+     "dtype": "float",
+     "ms": 10.53,
+     "nodes": 36,
+     "cat": "other"
+    },
+    {
+     "op": "Where",
+     "dtype": "bool",
+     "ms": 9.3,
+     "nodes": 12,
+     "cat": "other"
+    },
+    {
+     "op": "QuickGelu",
+     "dtype": "float",
+     "ms": 8.8,
+     "nodes": 12,
+     "cat": "other"
+    },
+    {
+     "op": "FusedMatMul",
+     "dtype": "float",
+     "ms": 6.27,
+     "nodes": 12,
+     "cat": "fp32"
+    },
+    {
+     "op": "MatMul",
+     "dtype": "float",
+     "ms": 5.79,
+     "nodes": 12,
+     "cat": "fp32"
+    },
+    {
+     "op": "Reshape",
+     "dtype": "float",
+     "ms": 3.71,
+     "nodes": 48,
+     "cat": "other"
+    },
+    {
+     "op": "Softmax",
+     "dtype": "float",
+     "ms": 3.57,
+     "nodes": 12,
+     "cat": "other"
+    },
+    {
+     "op": "IsNaN",
+     "dtype": "float",
+     "ms": 1.81,
+     "nodes": 12,
+     "cat": "other"
+    },
+    {
+     "op": "SkipLayerNormalization",
+     "dtype": "float",
+     "ms": 0.42,
+     "nodes": 1,
+     "cat": "other"
+    },
+    {
+     "op": "Gather",
+     "dtype": "float",
+     "ms": 0.3,
+     "nodes": 1,
+     "cat": "other"
+    },
+    {
+     "op": "Reshape",
+     "dtype": "int64",
+     "ms": 0.12,
+     "nodes": 1,
+     "cat": "other"
+    }
+   ]
+  },
+  "unet": {
+   "total_ms": 8147.32,
+   "share": {
+    "int8": 0.8446,
+    "other": 0.0754,
+    "fp32": 0.0569,
+    "q/dq": 0.023,
+    "cast": 0.0
+   },
+   "ms": {
+    "other": 614.58,
+    "cast": 0.07,
+    "fp32": 463.55,
+    "q/dq": 187.6,
+    "int8": 6881.52
+   },
+   "ops": [
+    {
+     "op": "QLinearConv",
+     "dtype": "int8",
+     "ms": 4993.32,
+     "nodes": 40,
+     "cat": "int8"
+    },
+    {
+     "op": "QGemm",
+     "dtype": "int8",
+     "ms": 1475.45,
+     "nodes": 24,
+     "cat": "int8"
+    },
+    {
+     "op": "QLinearMatMul",
+     "dtype": "int8",
+     "ms": 408.27,
+     "nodes": 36,
+     "cat": "int8"
+    },
+    {
+     "op": "FusedConv",
+     "dtype": "float",
+     "ms": 153.74,
+     "nodes": 2,
+     "cat": "fp32"
+    },
+    {
+     "op": "MatMul",
+     "dtype": "float",
+     "ms": 142.5,
+     "nodes": 12,
+     "cat": "fp32"
+    },
+    {
+     "op": "FusedMatMul",
+     "dtype": "float",
+     "ms": 142.09,
+     "nodes": 12,
+     "cat": "fp32"
+    },
+    {
+     "op": "DequantizeLinear",
+     "dtype": "int8",
+     "ms": 118.62,
+     "nodes": 113,
+     "cat": "q/dq"
+    },
+    {
+     "op": "InstanceNormalization",
+     "dtype": "float",
+     "ms": 97.09,
+     "nodes": 25,
+     "cat": "other"
+    },
+    {
+     "op": "Mul",
+     "dtype": "float",
+     "ms": 88.56,
+     "nodes": 44,
+     "cat": "other"
+    },
+    {
+     "op": "Add",
+     "dtype": "float",
+     "ms": 77.84,
+     "nodes": 71,
+     "cat": "other"
+    },
+    {
+     "op": "QuantizeLinear",
+     "dtype": "float",
+     "ms": 68.98,
+     "nodes": 75,
+     "cat": "q/dq"
+    },
+    {
+     "op": "QuickGelu",
+     "dtype": "float",
+     "ms": 59.52,
+     "nodes": 21,
+     "cat": "other"
+    },
+    {
+     "op": "Erf",
+     "dtype": "float",
+     "ms": 54.84,
+     "nodes": 6,
+     "cat": "other"
+    },
+    {
+     "op": "Softmax",
+     "dtype": "float",
+     "ms": 46.78,
+     "nodes": 12,
+     "cat": "other"
+    },
+    {
+     "op": "LayerNormalization",
+     "dtype": "float",
+     "ms": 44.23,
+     "nodes": 18,
+     "cat": "other"
+    },
+    {
+     "op": "Transpose",
+     "dtype": "int8",
+     "ms": 44.19,
+     "nodes": 91,
+     "cat": "other"
+    },
+    {
+     "op": "Split",
+     "dtype": "float",
+     "ms": 26.91,
+     "nodes": 7,
+     "cat": "other"
+    },
+    {
+     "op": "Resize",
+     "dtype": "float",
+     "ms": 23.16,
+     "nodes": 2,
+     "cat": "other"
+    },
+    {
+     "op": "Conv",
+     "dtype": "float",
+     "ms": 18.63,
+     "nodes": 2,
+     "cat": "fp32"
+    },
+    {
+     "op": "Div",
+     "dtype": "float",
+     "ms": 14.6,
+     "nodes": 6,
+     "cat": "other"
+    },
+    {
+     "op": "Concat",
+     "dtype": "float",
+     "ms": 13.14,
+     "nodes": 7,
+     "cat": "other"
+    },
+    {
+     "op": "Transpose",
+     "dtype": "float",
+     "ms": 10.41,
+     "nodes": 7,
+     "cat": "other"
+    },
+    {
+     "op": "Reshape",
+     "dtype": "int8",
+     "ms": 8.68,
+     "nodes": 114,
+     "cat": "other"
+    },
+    {
+     "op": "Gemm",
+     "dtype": "float",
+     "ms": 6.59,
+     "nodes": 11,
+     "cat": "fp32"
+    },
+    {
+     "op": "QLinearConcat",
+     "dtype": "float",
+     "ms": 4.48,
+     "nodes": 1,
+     "cat": "int8"
+    },
+    {
+     "op": "Reshape",
+     "dtype": "float",
+     "ms": 3.56,
+     "nodes": 44,
+     "cat": "other"
+    },
+    {
+     "op": "Unsqueeze",
+     "dtype": "float",
+     "ms": 0.8,
+     "nodes": 9,
+     "cat": "other"
+    },
+    {
+     "op": "Unsqueeze",
+     "dtype": "int64",
+     "ms": 0.12,
+     "nodes": 1,
+     "cat": "other"
+    },
+    {
+     "op": "Cast",
+     "dtype": "int64",
+     "ms": 0.07,
+     "nodes": 1,
+     "cat": "cast"
+    },
+    {
+     "op": "Cos",
+     "dtype": "float",
+     "ms": 0.06,
+     "nodes": 1,
+     "cat": "other"
+    },
+    {
+     "op": "Sin",
+     "dtype": "float",
+     "ms": 0.06,
+     "nodes": 1,
+     "cat": "other"
+    }
+   ]
+  },
+  "vae_decoder": {
+   "total_ms": 6450.37,
+   "share": {
+    "fp32": 0.9971,
+    "other": 0.0029
+   },
+   "ms": {
+    "other": 18.47,
+    "fp32": 6431.9
+   },
+   "ops": [
+    {
+     "op": "FusedConv",
+     "dtype": "float",
+     "ms": 5209.04,
+     "nodes": 31,
+     "cat": "fp32"
+    },
+    {
+     "op": "Conv",
+     "dtype": "float",
+     "ms": 1222.86,
+     "nodes": 4,
+     "cat": "fp32"
+    },
+    {
+     "op": "Resize",
+     "dtype": "float",
+     "ms": 17.13,
+     "nodes": 3,
+     "cat": "other"
+    },
+    {
+     "op": "Sub",
+     "dtype": "float",
+     "ms": 0.8,
+     "nodes": 1,
+     "cat": "other"
+    },
+    {
+     "op": "Tanh",
+     "dtype": "float",
+     "ms": 0.24,
+     "nodes": 1,
+     "cat": "other"
+    },
+    {
+     "op": "Div",
+     "dtype": "float",
+     "ms": 0.2,
+     "nodes": 1,
+     "cat": "other"
+    },
+    {
+     "op": "Mul",
+     "dtype": "float",
+     "ms": 0.11,
+     "nodes": 1,
+     "cat": "other"
+    }
+   ]
+  }
+ },
+ "e850_E05_te_int4g_c1456_m1539": {
+  "text_encoder": {
+   "total_ms": 676.9,
+   "share": {
+    "int4w": 0.897,
+    "other": 0.0856,
+    "fp32": 0.0174
+   },
+   "ms": {
+    "int4w": 607.18,
+    "other": 57.95,
+    "fp32": 11.77
+   },
+   "ops": [
+    {
+     "op": "MatMulNBits",
+     "dtype": "float",
+     "ms": 604.9,
+     "nodes": 72,
+     "cat": "int4w"
+    },
+    {
+     "op": "Add",
+     "dtype": "float",
+     "ms": 10.98,
+     "nodes": 36,
+     "cat": "other"
+    },
+    {
+     "op": "Transpose",
+     "dtype": "float",
+     "ms": 10.78,
+     "nodes": 48,
+     "cat": "other"
+    },
+    {
+     "op": "Where",
+     "dtype": "bool",
+     "ms": 9.38,
+     "nodes": 12,
+     "cat": "other"
+    },
+    {
+     "op": "LayerNormalization",
+     "dtype": "float",
+     "ms": 8.59,
+     "nodes": 24,
+     "cat": "other"
+    },
+    {
+     "op": "QuickGelu",
+     "dtype": "float",
+     "ms": 8.55,
+     "nodes": 12,
+     "cat": "other"
+    },
+    {
+     "op": "FusedMatMul",
+     "dtype": "float",
+     "ms": 6.04,
+     "nodes": 12,
+     "cat": "fp32"
+    },
+    {
+     "op": "MatMul",
+     "dtype": "float",
+     "ms": 5.72,
+     "nodes": 12,
+     "cat": "fp32"
+    },
+    {
+     "op": "Reshape",
+     "dtype": "float",
+     "ms": 3.8,
+     "nodes": 48,
+     "cat": "other"
+    },
+    {
+     "op": "Softmax",
+     "dtype": "float",
+     "ms": 3.64,
+     "nodes": 12,
+     "cat": "other"
+    },
+    {
+     "op": "GatherBlockQuantized",
+     "dtype": "Int4x2",
+     "ms": 2.28,
+     "nodes": 2,
+     "cat": "int4w"
+    },
+    {
+     "op": "IsNaN",
+     "dtype": "float",
+     "ms": 1.75,
+     "nodes": 12,
+     "cat": "other"
+    },
+    {
+     "op": "SkipLayerNormalization",
+     "dtype": "float",
+     "ms": 0.4,
+     "nodes": 1,
+     "cat": "other"
+    },
+    {
+     "op": "Reshape",
+     "dtype": "int64",
+     "ms": 0.06,
+     "nodes": 1,
+     "cat": "other"
+    }
+   ]
+  },
+  "unet": {
+   "total_ms": 8113.7,
+   "share": {
+    "int8": 0.8476,
+    "other": 0.0725,
+    "fp32": 0.0578,
+    "q/dq": 0.022,
+    "cast": 0.0
+   },
+   "ms": {
+    "other": 588.19,
+    "cast": 0.07,
+    "fp32": 469.09,
+    "q/dq": 178.91,
+    "int8": 6877.45
+   },
+   "ops": [
+    {
+     "op": "QLinearConv",
+     "dtype": "int8",
+     "ms": 4994.59,
+     "nodes": 40,
+     "cat": "int8"
+    },
+    {
+     "op": "QGemm",
+     "dtype": "int8",
+     "ms": 1453.94,
+     "nodes": 24,
+     "cat": "int8"
+    },
+    {
+     "op": "QLinearMatMul",
+     "dtype": "int8",
+     "ms": 424.45,
+     "nodes": 36,
+     "cat": "int8"
+    },
+    {
+     "op": "MatMul",
+     "dtype": "float",
+     "ms": 153.55,
+     "nodes": 12,
+     "cat": "fp32"
+    },
+    {
+     "op": "FusedMatMul",
+     "dtype": "float",
+     "ms": 152.78,
+     "nodes": 12,
+     "cat": "fp32"
+    },
+    {
+     "op": "FusedConv",
+     "dtype": "float",
+     "ms": 136.21,
+     "nodes": 2,
+     "cat": "fp32"
+    },
+    {
+     "op": "DequantizeLinear",
+     "dtype": "int8",
+     "ms": 107.45,
+     "nodes": 113,
+     "cat": "q/dq"
+    },
+    {
+     "op": "InstanceNormalization",
+     "dtype": "float",
+     "ms": 96.74,
+     "nodes": 25,
+     "cat": "other"
+    },
+    {
+     "op": "Add",
+     "dtype": "float",
+     "ms": 84.77,
+     "nodes": 71,
+     "cat": "other"
+    },
+    {
+     "op": "Mul",
+     "dtype": "float",
+     "ms": 74.63,
+     "nodes": 44,
+     "cat": "other"
+    },
+    {
+     "op": "QuantizeLinear",
+     "dtype": "float",
+     "ms": 71.46,
+     "nodes": 75,
+     "cat": "q/dq"
+    },
+    {
+     "op": "QuickGelu",
+     "dtype": "float",
+     "ms": 51.19,
+     "nodes": 21,
+     "cat": "other"
+    },
+    {
+     "op": "Erf",
+     "dtype": "float",
+     "ms": 50.42,
+     "nodes": 6,
+     "cat": "other"
+    },
+    {
+     "op": "Softmax",
+     "dtype": "float",
+     "ms": 47.26,
+     "nodes": 12,
+     "cat": "other"
+    },
+    {
+     "op": "Transpose",
+     "dtype": "int8",
+     "ms": 45.86,
+     "nodes": 91,
+     "cat": "other"
+    },
+    {
+     "op": "LayerNormalization",
+     "dtype": "float",
+     "ms": 37.96,
+     "nodes": 18,
+     "cat": "other"
+    },
+    {
+     "op": "Split",
+     "dtype": "float",
+     "ms": 28.78,
+     "nodes": 7,
+     "cat": "other"
+    },
+    {
+     "op": "Resize",
+     "dtype": "float",
+     "ms": 23.24,
+     "nodes": 2,
+     "cat": "other"
+    },
+    {
+     "op": "Conv",
+     "dtype": "float",
+     "ms": 19.51,
+     "nodes": 2,
+     "cat": "fp32"
+    },
+    {
+     "op": "Div",
+     "dtype": "float",
+     "ms": 14.36,
+     "nodes": 6,
+     "cat": "other"
+    },
+    {
+     "op": "Concat",
+     "dtype": "float",
+     "ms": 10.0,
+     "nodes": 7,
+     "cat": "other"
+    },
+    {
+     "op": "Transpose",
+     "dtype": "float",
+     "ms": 9.67,
+     "nodes": 7,
+     "cat": "other"
+    },
+    {
+     "op": "Reshape",
+     "dtype": "int8",
+     "ms": 8.71,
+     "nodes": 114,
+     "cat": "other"
+    },
+    {
+     "op": "Gemm",
+     "dtype": "float",
+     "ms": 7.04,
+     "nodes": 11,
+     "cat": "fp32"
+    },
+    {
+     "op": "QLinearConcat",
+     "dtype": "float",
+     "ms": 4.46,
+     "nodes": 1,
+     "cat": "int8"
+    },
+    {
+     "op": "Reshape",
+     "dtype": "float",
+     "ms": 3.62,
+     "nodes": 44,
+     "cat": "other"
+    },
+    {
+     "op": "Unsqueeze",
+     "dtype": "float",
+     "ms": 0.73,
+     "nodes": 9,
+     "cat": "other"
+    },
+    {
+     "op": "Unsqueeze",
+     "dtype": "int64",
+     "ms": 0.13,
+     "nodes": 1,
+     "cat": "other"
+    },
+    {
+     "op": "Cast",
+     "dtype": "int64",
+     "ms": 0.07,
+     "nodes": 1,
+     "cat": "cast"
+    },
+    {
+     "op": "Sin",
+     "dtype": "float",
+     "ms": 0.06,
+     "nodes": 1,
+     "cat": "other"
+    },
+    {
+     "op": "Cos",
+     "dtype": "float",
+     "ms": 0.06,
+     "nodes": 1,
+     "cat": "other"
+    }
+   ]
+  },
+  "vae_decoder": {
+   "total_ms": 6553.28,
+   "share": {
+    "fp32": 0.9971,
+    "other": 0.0029
+   },
+   "ms": {
+    "other": 18.79,
+    "fp32": 6534.5
+   },
+   "ops": [
+    {
+     "op": "FusedConv",
+     "dtype": "float",
+     "ms": 5242.24,
+     "nodes": 31,
+     "cat": "fp32"
+    },
+    {
+     "op": "Conv",
+     "dtype": "float",
+     "ms": 1292.25,
+     "nodes": 4,
+     "cat": "fp32"
+    },
+    {
+     "op": "Resize",
+     "dtype": "float",
+     "ms": 17.39,
+     "nodes": 3,
+     "cat": "other"
+    },
+    {
+     "op": "Sub",
+     "dtype": "float",
+     "ms": 0.88,
+     "nodes": 1,
+     "cat": "other"
+    },
+    {
+     "op": "Tanh",
+     "dtype": "float",
+     "ms": 0.23,
+     "nodes": 1,
+     "cat": "other"
+    },
+    {
+     "op": "Div",
+     "dtype": "float",
+     "ms": 0.19,
+     "nodes": 1,
+     "cat": "other"
+    },
+    {
+     "op": "Mul",
+     "dtype": "float",
+     "ms": 0.1,
+     "nodes": 1,
+     "cat": "other"
+    }
+   ]
+  }
+ },
+ "e850_E06_vae_fp16_c1456_m1539": {
+  "text_encoder": {
+   "total_ms": 362.08,
+   "share": {
+    "int8": 0.7469,
+    "other": 0.2016,
+    "fp32": 0.0335,
+    "q/dq": 0.018
+   },
+   "ms": {
+    "other": 72.99,
+    "q/dq": 6.53,
+    "int8": 270.44,
+    "fp32": 12.12
+   },
+   "ops": [
+    {
+     "op": "DynamicQuantizeMatMul",
+     "dtype": "float",
+     "ms": 205.38,
+     "nodes": 36,
+     "cat": "int8"
+    },
+    {
+     "op": "MatMulIntegerToFloat",
+     "dtype": "uint8",
+     "ms": 65.05,
+     "nodes": 36,
+     "cat": "int8"
+    },
+    {
+     "op": "LayerNormalization",
+     "dtype": "float",
+     "ms": 17.53,
+     "nodes": 24,
+     "cat": "other"
+    },
+    {
+     "op": "Reshape",
+     "dtype": "float",
+     "ms": 12.17,
+     "nodes": 168,
+     "cat": "other"
+    },
+    {
+     "op": "Transpose",
+     "dtype": "float",
+     "ms": 9.83,
+     "nodes": 48,
+     "cat": "other"
+    },
+    {
+     "op": "Where",
+     "dtype": "bool",
+     "ms": 9.47,
+     "nodes": 12,
+     "cat": "other"
+    },
+    {
+     "op": "Add",
+     "dtype": "float",
+     "ms": 9.42,
+     "nodes": 36,
+     "cat": "other"
+    },
+    {
+     "op": "QuickGelu",
+     "dtype": "float",
+     "ms": 8.56,
+     "nodes": 12,
+     "cat": "other"
+    },
+    {
+     "op": "DynamicQuantizeLinear",
+     "dtype": "float",
+     "ms": 6.53,
+     "nodes": 12,
+     "cat": "q/dq"
+    },
+    {
+     "op": "FusedMatMul",
+     "dtype": "float",
+     "ms": 6.31,
+     "nodes": 12,
+     "cat": "fp32"
+    },
+    {
+     "op": "MatMul",
+     "dtype": "float",
+     "ms": 5.81,
+     "nodes": 12,
+     "cat": "fp32"
+    },
+    {
+     "op": "Softmax",
+     "dtype": "float",
+     "ms": 3.58,
+     "nodes": 12,
+     "cat": "other"
+    },
+    {
+     "op": "IsNaN",
+     "dtype": "float",
+     "ms": 1.69,
+     "nodes": 12,
+     "cat": "other"
+    },
+    {
+     "op": "SkipLayerNormalization",
+     "dtype": "float",
+     "ms": 0.35,
+     "nodes": 1,
+     "cat": "other"
+    },
+    {
+     "op": "Gather",
+     "dtype": "float",
+     "ms": 0.29,
+     "nodes": 1,
+     "cat": "other"
+    },
+    {
+     "op": "Reshape",
+     "dtype": "int64",
+     "ms": 0.12,
+     "nodes": 1,
+     "cat": "other"
+    }
+   ]
+  },
+  "unet": {
+   "total_ms": 8171.35,
+   "share": {
+    "int8": 0.8461,
+    "other": 0.0724,
+    "fp32": 0.0582,
+    "q/dq": 0.0233,
+    "cast": 0.0
+   },
+   "ms": {
+    "other": 591.46,
+    "cast": 0.07,
+    "fp32": 475.83,
+    "q/dq": 190.28,
+    "int8": 6913.71
+   },
+   "ops": [
+    {
+     "op": "QLinearConv",
+     "dtype": "int8",
+     "ms": 4938.69,
+     "nodes": 40,
+     "cat": "int8"
+    },
+    {
+     "op": "QGemm",
+     "dtype": "int8",
+     "ms": 1518.84,
+     "nodes": 24,
+     "cat": "int8"
+    },
+    {
+     "op": "QLinearMatMul",
+     "dtype": "int8",
+     "ms": 451.71,
+     "nodes": 36,
+     "cat": "int8"
+    },
+    {
+     "op": "FusedMatMul",
+     "dtype": "float",
+     "ms": 157.65,
+     "nodes": 12,
+     "cat": "fp32"
+    },
+    {
+     "op": "FusedConv",
+     "dtype": "float",
+     "ms": 149.67,
+     "nodes": 2,
+     "cat": "fp32"
+    },
+    {
+     "op": "MatMul",
+     "dtype": "float",
+     "ms": 140.59,
+     "nodes": 12,
+     "cat": "fp32"
+    },
+    {
+     "op": "DequantizeLinear",
+     "dtype": "int8",
+     "ms": 116.0,
+     "nodes": 113,
+     "cat": "q/dq"
+    },
+    {
+     "op": "InstanceNormalization",
+     "dtype": "float",
+     "ms": 93.92,
+     "nodes": 25,
+     "cat": "other"
+    },
+    {
+     "op": "Add",
+     "dtype": "float",
+     "ms": 86.79,
+     "nodes": 71,
+     "cat": "other"
+    },
+    {
+     "op": "QuantizeLinear",
+     "dtype": "float",
+     "ms": 74.28,
+     "nodes": 75,
+     "cat": "q/dq"
+    },
+    {
+     "op": "Mul",
+     "dtype": "float",
+     "ms": 70.93,
+     "nodes": 44,
+     "cat": "other"
+    },
+    {
+     "op": "LayerNormalization",
+     "dtype": "float",
+     "ms": 51.71,
+     "nodes": 18,
+     "cat": "other"
+    },
+    {
+     "op": "QuickGelu",
+     "dtype": "float",
+     "ms": 46.36,
+     "nodes": 21,
+     "cat": "other"
+    },
+    {
+     "op": "Softmax",
+     "dtype": "float",
+     "ms": 46.0,
+     "nodes": 12,
+     "cat": "other"
+    },
+    {
+     "op": "Transpose",
+     "dtype": "int8",
+     "ms": 40.28,
+     "nodes": 91,
+     "cat": "other"
+    },
+    {
+     "op": "Erf",
+     "dtype": "float",
+     "ms": 38.92,
+     "nodes": 6,
+     "cat": "other"
+    },
+    {
+     "op": "Split",
+     "dtype": "float",
+     "ms": 33.92,
+     "nodes": 7,
+     "cat": "other"
+    },
+    {
+     "op": "Resize",
+     "dtype": "float",
+     "ms": 22.98,
+     "nodes": 2,
+     "cat": "other"
+    },
+    {
+     "op": "Div",
+     "dtype": "float",
+     "ms": 20.53,
+     "nodes": 6,
+     "cat": "other"
+    },
+    {
+     "op": "Conv",
+     "dtype": "float",
+     "ms": 18.66,
+     "nodes": 2,
+     "cat": "fp32"
+    },
+    {
+     "op": "Transpose",
+     "dtype": "float",
+     "ms": 16.85,
+     "nodes": 7,
+     "cat": "other"
+    },
+    {
+     "op": "Gemm",
+     "dtype": "float",
+     "ms": 9.26,
+     "nodes": 11,
+     "cat": "fp32"
+    },
+    {
+     "op": "Concat",
+     "dtype": "float",
+     "ms": 8.97,
+     "nodes": 7,
+     "cat": "other"
+    },
+    {
+     "op": "Reshape",
+     "dtype": "int8",
+     "ms": 8.79,
+     "nodes": 114,
+     "cat": "other"
+    },
+    {
+     "op": "QLinearConcat",
+     "dtype": "float",
+     "ms": 4.48,
+     "nodes": 1,
+     "cat": "int8"
+    },
+    {
+     "op": "Reshape",
+     "dtype": "float",
+     "ms": 3.53,
+     "nodes": 44,
+     "cat": "other"
+    },
+    {
+     "op": "Unsqueeze",
+     "dtype": "float",
+     "ms": 0.74,
+     "nodes": 9,
+     "cat": "other"
+    },
+    {
+     "op": "Unsqueeze",
+     "dtype": "int64",
+     "ms": 0.13,
+     "nodes": 1,
+     "cat": "other"
+    },
+    {
+     "op": "Cast",
+     "dtype": "int64",
+     "ms": 0.07,
+     "nodes": 1,
+     "cat": "cast"
+    },
+    {
+     "op": "Sin",
+     "dtype": "float",
+     "ms": 0.06,
+     "nodes": 1,
+     "cat": "other"
+    },
+    {
+     "op": "Cos",
+     "dtype": "float",
+     "ms": 0.06,
+     "nodes": 1,
+     "cat": "other"
+    }
+   ]
+  },
+  "vae_decoder": {
+   "total_ms": 4233.58,
+   "share": {
+    "fp16": 0.9793,
+    "other": 0.0153,
+    "cast": 0.0054
+   },
+   "ms": {
+    "cast": 22.9,
+    "other": 64.61,
+    "fp16": 4146.07
+   },
+   "ops": [
+    {
+     "op": "NhwcFusedConv",
+     "dtype": "float16",
+     "ms": 4146.07,
+     "nodes": 35,
+     "cat": "fp16"
+    },
+    {
+     "op": "Transpose",
+     "dtype": "float16",
+     "ms": 44.11,
+     "nodes": 8,
+     "cat": "other"
+    },
+    {
+     "op": "Cast",
+     "dtype": "float",
+     "ms": 18.2,
+     "nodes": 5,
+     "cat": "cast"
+    },
+    {
+     "op": "Resize",
+     "dtype": "float",
+     "ms": 17.22,
+     "nodes": 3,
+     "cat": "other"
+    },
+    {
+     "op": "Cast",
+     "dtype": "float16",
+     "ms": 4.7,
+     "nodes": 5,
+     "cat": "cast"
+    },
+    {
+     "op": "Sub",
+     "dtype": "float16",
+     "ms": 2.17,
+     "nodes": 1,
+     "cat": "other"
+    },
+    {
+     "op": "Div",
+     "dtype": "float16",
+     "ms": 0.47,
+     "nodes": 1,
+     "cat": "other"
+    },
+    {
+     "op": "Mul",
+     "dtype": "float16",
+     "ms": 0.4,
+     "nodes": 1,
+     "cat": "other"
+    },
+    {
+     "op": "Tanh",
+     "dtype": "float",
+     "ms": 0.23,
+     "nodes": 1,
+     "cat": "other"
+    }
+   ]
+  }
+ },
+ "e850_E07_vae_int8_c1456_m1539": {
+  "text_encoder": {
+   "total_ms": 365.29,
+   "share": {
+    "int8": 0.766,
+    "other": 0.1837,
+    "fp32": 0.0323,
+    "q/dq": 0.0181
+   },
+   "ms": {
+    "other": 67.09,
+    "q/dq": 6.59,
+    "int8": 279.81,
+    "fp32": 11.8
+   },
+   "ops": [
+    {
+     "op": "DynamicQuantizeMatMul",
+     "dtype": "float",
+     "ms": 213.01,
+     "nodes": 36,
+     "cat": "int8"
+    },
+    {
+     "op": "MatMulIntegerToFloat",
+     "dtype": "uint8",
+     "ms": 66.79,
+     "nodes": 36,
+     "cat": "int8"
+    },
+    {
+     "op": "Reshape",
+     "dtype": "float",
+     "ms": 11.87,
+     "nodes": 168,
+     "cat": "other"
+    },
+    {
+     "op": "Add",
+     "dtype": "float",
+     "ms": 10.86,
+     "nodes": 36,
+     "cat": "other"
+    },
+    {
+     "op": "QuickGelu",
+     "dtype": "float",
+     "ms": 10.62,
+     "nodes": 12,
+     "cat": "other"
+    },
+    {
+     "op": "Transpose",
+     "dtype": "float",
+     "ms": 10.05,
+     "nodes": 48,
+     "cat": "other"
+    },
+    {
+     "op": "Where",
+     "dtype": "bool",
+     "ms": 9.44,
+     "nodes": 12,
+     "cat": "other"
+    },
+    {
+     "op": "LayerNormalization",
+     "dtype": "float",
+     "ms": 8.08,
+     "nodes": 24,
+     "cat": "other"
+    },
+    {
+     "op": "DynamicQuantizeLinear",
+     "dtype": "float",
+     "ms": 6.59,
+     "nodes": 12,
+     "cat": "q/dq"
+    },
+    {
+     "op": "FusedMatMul",
+     "dtype": "float",
+     "ms": 6.07,
+     "nodes": 12,
+     "cat": "fp32"
+    },
+    {
+     "op": "MatMul",
+     "dtype": "float",
+     "ms": 5.73,
+     "nodes": 12,
+     "cat": "fp32"
+    },
+    {
+     "op": "Softmax",
+     "dtype": "float",
+     "ms": 3.55,
+     "nodes": 12,
+     "cat": "other"
+    },
+    {
+     "op": "IsNaN",
+     "dtype": "float",
+     "ms": 1.69,
+     "nodes": 12,
+     "cat": "other"
+    },
+    {
+     "op": "SkipLayerNormalization",
+     "dtype": "float",
+     "ms": 0.52,
+     "nodes": 1,
+     "cat": "other"
+    },
+    {
+     "op": "Gather",
+     "dtype": "float",
+     "ms": 0.3,
+     "nodes": 1,
+     "cat": "other"
+    },
+    {
+     "op": "Reshape",
+     "dtype": "int64",
+     "ms": 0.12,
+     "nodes": 1,
+     "cat": "other"
+    }
+   ]
+  },
+  "unet": {
+   "total_ms": 8163.38,
+   "share": {
+    "int8": 0.8413,
+    "other": 0.0758,
+    "fp32": 0.0619,
+    "q/dq": 0.0211,
+    "cast": 0.0
+   },
+   "ms": {
+    "other": 618.41,
+    "cast": 0.07,
+    "fp32": 505.11,
+    "q/dq": 172.1,
+    "int8": 6867.69
+   },
+   "ops": [
+    {
+     "op": "QLinearConv",
+     "dtype": "int8",
+     "ms": 4978.86,
+     "nodes": 40,
+     "cat": "int8"
+    },
+    {
+     "op": "QGemm",
+     "dtype": "int8",
+     "ms": 1499.63,
+     "nodes": 24,
+     "cat": "int8"
+    },
+    {
+     "op": "QLinearMatMul",
+     "dtype": "int8",
+     "ms": 384.73,
+     "nodes": 36,
+     "cat": "int8"
+    },
+    {
+     "op": "FusedMatMul",
+     "dtype": "float",
+     "ms": 178.74,
+     "nodes": 12,
+     "cat": "fp32"
+    },
+    {
+     "op": "MatMul",
+     "dtype": "float",
+     "ms": 155.35,
+     "nodes": 12,
+     "cat": "fp32"
+    },
+    {
+     "op": "FusedConv",
+     "dtype": "float",
+     "ms": 137.63,
+     "nodes": 2,
+     "cat": "fp32"
+    },
+    {
+     "op": "InstanceNormalization",
+     "dtype": "float",
+     "ms": 122.32,
+     "nodes": 25,
+     "cat": "other"
+    },
+    {
+     "op": "DequantizeLinear",
+     "dtype": "int8",
+     "ms": 106.8,
+     "nodes": 113,
+     "cat": "q/dq"
+    },
+    {
+     "op": "Add",
+     "dtype": "float",
+     "ms": 85.1,
+     "nodes": 71,
+     "cat": "other"
+    },
+    {
+     "op": "Mul",
+     "dtype": "float",
+     "ms": 70.78,
+     "nodes": 44,
+     "cat": "other"
+    },
+    {
+     "op": "QuantizeLinear",
+     "dtype": "float",
+     "ms": 65.31,
+     "nodes": 75,
+     "cat": "q/dq"
+    },
+    {
+     "op": "QuickGelu",
+     "dtype": "float",
+     "ms": 63.15,
+     "nodes": 21,
+     "cat": "other"
+    },
+    {
+     "op": "Softmax",
+     "dtype": "float",
+     "ms": 58.44,
+     "nodes": 12,
+     "cat": "other"
+    },
+    {
+     "op": "Transpose",
+     "dtype": "int8",
+     "ms": 42.36,
+     "nodes": 91,
+     "cat": "other"
+    },
+    {
+     "op": "Erf",
+     "dtype": "float",
+     "ms": 36.26,
+     "nodes": 6,
+     "cat": "other"
+    },
+    {
+     "op": "LayerNormalization",
+     "dtype": "float",
+     "ms": 33.26,
+     "nodes": 18,
+     "cat": "other"
+    },
+    {
+     "op": "Split",
+     "dtype": "float",
+     "ms": 28.81,
+     "nodes": 7,
+     "cat": "other"
+    },
+    {
+     "op": "Resize",
+     "dtype": "float",
+     "ms": 23.0,
+     "nodes": 2,
+     "cat": "other"
+    },
+    {
+     "op": "Div",
+     "dtype": "float",
+     "ms": 21.51,
+     "nodes": 6,
+     "cat": "other"
+    },
+    {
+     "op": "Conv",
+     "dtype": "float",
+     "ms": 16.75,
+     "nodes": 2,
+     "cat": "fp32"
+    },
+    {
+     "op": "Gemm",
+     "dtype": "float",
+     "ms": 16.63,
+     "nodes": 11,
+     "cat": "fp32"
+    },
+    {
+     "op": "Transpose",
+     "dtype": "float",
+     "ms": 10.0,
+     "nodes": 7,
+     "cat": "other"
+    },
+    {
+     "op": "Concat",
+     "dtype": "float",
+     "ms": 9.93,
+     "nodes": 7,
+     "cat": "other"
+    },
+    {
+     "op": "Reshape",
+     "dtype": "int8",
+     "ms": 8.93,
+     "nodes": 114,
+     "cat": "other"
+    },
+    {
+     "op": "QLinearConcat",
+     "dtype": "float",
+     "ms": 4.47,
+     "nodes": 1,
+     "cat": "int8"
+    },
+    {
+     "op": "Reshape",
+     "dtype": "float",
+     "ms": 3.52,
+     "nodes": 44,
+     "cat": "other"
+    },
+    {
+     "op": "Unsqueeze",
+     "dtype": "float",
+     "ms": 0.8,
+     "nodes": 9,
+     "cat": "other"
+    },
+    {
+     "op": "Unsqueeze",
+     "dtype": "int64",
+     "ms": 0.12,
+     "nodes": 1,
+     "cat": "other"
+    },
+    {
+     "op": "Cast",
+     "dtype": "int64",
+     "ms": 0.07,
+     "nodes": 1,
+     "cat": "cast"
+    },
+    {
+     "op": "Sin",
+     "dtype": "float",
+     "ms": 0.06,
+     "nodes": 1,
+     "cat": "other"
+    },
+    {
+     "op": "Cos",
+     "dtype": "float",
+     "ms": 0.06,
+     "nodes": 1,
+     "cat": "other"
+    }
+   ]
+  },
+  "vae_decoder": {
+   "total_ms": 2988.93,
+   "share": {
+    "int8": 0.8906,
+    "q/dq": 0.0584,
+    "other": 0.051
+   },
+   "ms": {
+    "other": 152.46,
+    "q/dq": 174.43,
+    "int8": 2662.04
+   },
+   "ops": [
+    {
+     "op": "QLinearConv",
+     "dtype": "int8",
+     "ms": 2650.9,
+     "nodes": 35,
+     "cat": "int8"
+    },
+    {
+     "op": "Resize",
+     "dtype": "float",
+     "ms": 128.1,
+     "nodes": 3,
+     "cat": "other"
+    },
+    {
+     "op": "DequantizeLinear",
+     "dtype": "int8",
+     "ms": 92.74,
+     "nodes": 28,
+     "cat": "q/dq"
+    },
+    {
+     "op": "QuantizeLinear",
+     "dtype": "float",
+     "ms": 81.7,
+     "nodes": 25,
+     "cat": "q/dq"
+    },
+    {
+     "op": "Relu",
+     "dtype": "float",
+     "ms": 11.47,
+     "nodes": 3,
+     "cat": "other"
+    },
+    {
+     "op": "QLinearAdd",
+     "dtype": "int8",
+     "ms": 11.14,
+     "nodes": 7,
+     "cat": "int8"
+    },
+    {
+     "op": "Add",
+     "dtype": "float",
+     "ms": 10.99,
+     "nodes": 3,
+     "cat": "other"
+    },
+    {
+     "op": "Sub",
+     "dtype": "float",
+     "ms": 0.8,
+     "nodes": 1,
+     "cat": "other"
+    },
+    {
+     "op": "Transpose",
+     "dtype": "int8",
+     "ms": 0.59,
+     "nodes": 2,
+     "cat": "other"
+    },
+    {
+     "op": "Tanh",
+     "dtype": "float",
+     "ms": 0.23,
+     "nodes": 1,
+     "cat": "other"
+    },
+    {
+     "op": "Div",
+     "dtype": "float",
+     "ms": 0.18,
+     "nodes": 1,
+     "cat": "other"
+    },
+    {
+     "op": "Mul",
+     "dtype": "float",
+     "ms": 0.1,
+     "nodes": 1,
+     "cat": "other"
+    }
+   ]
+  }
+ },
+ "e850_dec_fp16_t4_c1456_m1539": {
+  "text_encoder": {
+   "total_ms": 556.7,
+   "share": {
+    "int8": 0.8271,
+    "other": 0.1334,
+    "fp32": 0.0279,
+    "q/dq": 0.0116
+   },
+   "ms": {
+    "other": 74.29,
+    "q/dq": 6.45,
+    "int8": 460.45,
+    "fp32": 15.5
+   },
+   "ops": [
+    {
+     "op": "DynamicQuantizeMatMul",
+     "dtype": "float",
+     "ms": 345.14,
+     "nodes": 36,
+     "cat": "int8"
+    },
+    {
+     "op": "MatMulIntegerToFloat",
+     "dtype": "uint8",
+     "ms": 115.32,
+     "nodes": 36,
+     "cat": "int8"
+    },
+    {
+     "op": "QuickGelu",
+     "dtype": "float",
+     "ms": 13.88,
+     "nodes": 12,
+     "cat": "other"
+    },
+    {
+     "op": "LayerNormalization",
+     "dtype": "float",
+     "ms": 13.29,
+     "nodes": 24,
+     "cat": "other"
+    },
+    {
+     "op": "Reshape",
+     "dtype": "float",
+     "ms": 10.99,
+     "nodes": 168,
+     "cat": "other"
+    },
+    {
+     "op": "Transpose",
+     "dtype": "float",
+     "ms": 10.13,
+     "nodes": 48,
+     "cat": "other"
+    },
+    {
+     "op": "Add",
+     "dtype": "float",
+     "ms": 9.66,
+     "nodes": 36,
+     "cat": "other"
+    },
+    {
+     "op": "Where",
+     "dtype": "bool",
+     "ms": 9.66,
+     "nodes": 12,
+     "cat": "other"
+    },
+    {
+     "op": "FusedMatMul",
+     "dtype": "float",
+     "ms": 7.9,
+     "nodes": 12,
+     "cat": "fp32"
+    },
+    {
+     "op": "MatMul",
+     "dtype": "float",
+     "ms": 7.61,
+     "nodes": 12,
+     "cat": "fp32"
+    },
+    {
+     "op": "DynamicQuantizeLinear",
+     "dtype": "float",
+     "ms": 6.45,
+     "nodes": 12,
+     "cat": "q/dq"
+    },
+    {
+     "op": "Softmax",
+     "dtype": "float",
+     "ms": 4.04,
+     "nodes": 12,
+     "cat": "other"
+    },
+    {
+     "op": "IsNaN",
+     "dtype": "float",
+     "ms": 1.7,
+     "nodes": 12,
+     "cat": "other"
+    },
+    {
+     "op": "SkipLayerNormalization",
+     "dtype": "float",
+     "ms": 0.56,
+     "nodes": 1,
+     "cat": "other"
+    },
+    {
+     "op": "Gather",
+     "dtype": "float",
+     "ms": 0.27,
+     "nodes": 1,
+     "cat": "other"
+    },
+    {
+     "op": "Reshape",
+     "dtype": "int64",
+     "ms": 0.11,
+     "nodes": 1,
+     "cat": "other"
+    }
+   ]
+  },
+  "unet": {
+   "total_ms": 13848.78,
+   "share": {
+    "int8": 0.8724,
+    "fp32": 0.0567,
+    "other": 0.0552,
+    "q/dq": 0.0157,
+    "cast": 0.0
+   },
+   "ms": {
+    "other": 763.85,
+    "cast": 0.06,
+    "fp32": 785.75,
+    "q/dq": 217.93,
+    "int8": 12081.18
+   },
+   "ops": [
+    {
+     "op": "QLinearConv",
+     "dtype": "int8",
+     "ms": 8885.52,
+     "nodes": 40,
+     "cat": "int8"
+    },
+    {
+     "op": "QGemm",
+     "dtype": "int8",
+     "ms": 2482.86,
+     "nodes": 24,
+     "cat": "int8"
+    },
+    {
+     "op": "QLinearMatMul",
+     "dtype": "int8",
+     "ms": 708.35,
+     "nodes": 36,
+     "cat": "int8"
+    },
+    {
+     "op": "MatMul",
+     "dtype": "float",
+     "ms": 263.8,
+     "nodes": 12,
+     "cat": "fp32"
+    },
+    {
+     "op": "FusedConv",
+     "dtype": "float",
+     "ms": 249.84,
+     "nodes": 2,
+     "cat": "fp32"
+    },
+    {
+     "op": "FusedMatMul",
+     "dtype": "float",
+     "ms": 242.35,
+     "nodes": 12,
+     "cat": "fp32"
+    },
+    {
+     "op": "InstanceNormalization",
+     "dtype": "float",
+     "ms": 117.2,
+     "nodes": 25,
+     "cat": "other"
+    },
+    {
+     "op": "QuantizeLinear",
+     "dtype": "float",
+     "ms": 113.14,
+     "nodes": 75,
+     "cat": "q/dq"
+    },
+    {
+     "op": "DequantizeLinear",
+     "dtype": "int8",
+     "ms": 104.8,
+     "nodes": 113,
+     "cat": "q/dq"
+    },
+    {
+     "op": "Mul",
+     "dtype": "float",
+     "ms": 87.42,
+     "nodes": 44,
+     "cat": "other"
+    },
+    {
+     "op": "Add",
+     "dtype": "float",
+     "ms": 86.46,
+     "nodes": 71,
+     "cat": "other"
+    },
+    {
+     "op": "Softmax",
+     "dtype": "float",
+     "ms": 85.55,
+     "nodes": 12,
+     "cat": "other"
+    },
+    {
+     "op": "QuickGelu",
+     "dtype": "float",
+     "ms": 78.66,
+     "nodes": 21,
+     "cat": "other"
+    },
+    {
+     "op": "Erf",
+     "dtype": "float",
+     "ms": 68.16,
+     "nodes": 6,
+     "cat": "other"
+    },
+    {
+     "op": "Transpose",
+     "dtype": "int8",
+     "ms": 64.9,
+     "nodes": 91,
+     "cat": "other"
+    },
+    {
+     "op": "LayerNormalization",
+     "dtype": "float",
+     "ms": 60.87,
+     "nodes": 18,
+     "cat": "other"
+    },
+    {
+     "op": "Split",
+     "dtype": "float",
+     "ms": 34.68,
+     "nodes": 7,
+     "cat": "other"
+    },
+    {
+     "op": "Resize",
+     "dtype": "float",
+     "ms": 23.04,
+     "nodes": 2,
+     "cat": "other"
+    },
+    {
+     "op": "Conv",
+     "dtype": "float",
+     "ms": 22.61,
+     "nodes": 2,
+     "cat": "fp32"
+    },
+    {
+     "op": "Div",
+     "dtype": "float",
+     "ms": 18.76,
+     "nodes": 6,
+     "cat": "other"
+    },
+    {
+     "op": "Transpose",
+     "dtype": "float",
+     "ms": 15.32,
+     "nodes": 7,
+     "cat": "other"
+    },
+    {
+     "op": "Concat",
+     "dtype": "float",
+     "ms": 10.46,
+     "nodes": 7,
+     "cat": "other"
+    },
+    {
+     "op": "Reshape",
+     "dtype": "int8",
+     "ms": 8.11,
+     "nodes": 114,
+     "cat": "other"
+    },
+    {
+     "op": "Gemm",
+     "dtype": "float",
+     "ms": 7.15,
+     "nodes": 11,
+     "cat": "fp32"
+    },
+    {
+     "op": "QLinearConcat",
+     "dtype": "float",
+     "ms": 4.46,
+     "nodes": 1,
+     "cat": "int8"
+    },
+    {
+     "op": "Reshape",
+     "dtype": "float",
+     "ms": 3.36,
+     "nodes": 44,
+     "cat": "other"
+    },
+    {
+     "op": "Unsqueeze",
+     "dtype": "float",
+     "ms": 0.69,
+     "nodes": 9,
+     "cat": "other"
+    },
+    {
+     "op": "Unsqueeze",
+     "dtype": "int64",
+     "ms": 0.12,
+     "nodes": 1,
+     "cat": "other"
+    },
+    {
+     "op": "Cast",
+     "dtype": "int64",
+     "ms": 0.06,
+     "nodes": 1,
+     "cat": "cast"
+    },
+    {
+     "op": "Cos",
+     "dtype": "float",
+     "ms": 0.05,
+     "nodes": 1,
+     "cat": "other"
+    },
+    {
+     "op": "Sin",
+     "dtype": "float",
+     "ms": 0.05,
+     "nodes": 1,
+     "cat": "other"
+    }
+   ]
+  },
+  "vae_decoder": {
+   "total_ms": 5870.9,
+   "share": {
+    "fp16": 0.9743,
+    "other": 0.022,
+    "cast": 0.0037
+   },
+   "ms": {
+    "cast": 21.98,
+    "other": 128.92,
+    "fp16": 5720.0
+   },
+   "ops": [
+    {
+     "op": "NhwcFusedConv",
+     "dtype": "float16",
+     "ms": 5720.0,
+     "nodes": 35,
+     "cat": "fp16"
+    },
+    {
+     "op": "Transpose",
+     "dtype": "float16",
+     "ms": 106.47,
+     "nodes": 8,
+     "cat": "other"
+    },
+    {
+     "op": "Resize",
+     "dtype": "float",
+     "ms": 17.59,
+     "nodes": 3,
+     "cat": "other"
+    },
+    {
+     "op": "Cast",
+     "dtype": "float",
+     "ms": 16.89,
+     "nodes": 5,
+     "cat": "cast"
+    },
+    {
+     "op": "Cast",
+     "dtype": "float16",
+     "ms": 5.09,
+     "nodes": 5,
+     "cat": "cast"
+    },
+    {
+     "op": "Sub",
+     "dtype": "float16",
+     "ms": 3.77,
+     "nodes": 1,
+     "cat": "other"
+    },
+    {
+     "op": "Div",
+     "dtype": "float16",
+     "ms": 0.47,
+     "nodes": 1,
+     "cat": "other"
+    },
+    {
+     "op": "Mul",
+     "dtype": "float16",
+     "ms": 0.35,
+     "nodes": 1,
+     "cat": "other"
+    },
+    {
+     "op": "Tanh",
+     "dtype": "float",
+     "ms": 0.27,
+     "nodes": 1,
+     "cat": "other"
+    }
+   ]
+  }
+ },
+ "e850_dec_fp32_t4_c1456_m1539": {
+  "text_encoder": {
+   "total_ms": 567.4,
+   "share": {
+    "int8": 0.83,
+    "other": 0.1304,
+    "fp32": 0.0284,
+    "q/dq": 0.0113
+   },
+   "ms": {
+    "other": 73.96,
+    "q/dq": 6.38,
+    "int8": 470.96,
+    "fp32": 16.1
+   },
+   "ops": [
+    {
+     "op": "DynamicQuantizeMatMul",
+     "dtype": "float",
+     "ms": 346.84,
+     "nodes": 36,
+     "cat": "int8"
+    },
+    {
+     "op": "MatMulIntegerToFloat",
+     "dtype": "uint8",
+     "ms": 124.12,
+     "nodes": 36,
+     "cat": "int8"
+    },
+    {
+     "op": "QuickGelu",
+     "dtype": "float",
+     "ms": 14.13,
+     "nodes": 12,
+     "cat": "other"
+    },
+    {
+     "op": "LayerNormalization",
+     "dtype": "float",
+     "ms": 13.12,
+     "nodes": 24,
+     "cat": "other"
+    },
+    {
+     "op": "Reshape",
+     "dtype": "float",
+     "ms": 10.96,
+     "nodes": 168,
+     "cat": "other"
+    },
+    {
+     "op": "Transpose",
+     "dtype": "float",
+     "ms": 10.15,
+     "nodes": 48,
+     "cat": "other"
+    },
+    {
+     "op": "Where",
+     "dtype": "bool",
+     "ms": 9.31,
+     "nodes": 12,
+     "cat": "other"
+    },
+    {
+     "op": "Add",
+     "dtype": "float",
+     "ms": 9.29,
+     "nodes": 36,
+     "cat": "other"
+    },
+    {
+     "op": "FusedMatMul",
+     "dtype": "float",
+     "ms": 8.5,
+     "nodes": 12,
+     "cat": "fp32"
+    },
+    {
+     "op": "MatMul",
+     "dtype": "float",
+     "ms": 7.6,
+     "nodes": 12,
+     "cat": "fp32"
+    },
+    {
+     "op": "DynamicQuantizeLinear",
+     "dtype": "float",
+     "ms": 6.38,
+     "nodes": 12,
+     "cat": "q/dq"
+    },
+    {
+     "op": "Softmax",
+     "dtype": "float",
+     "ms": 4.4,
+     "nodes": 12,
+     "cat": "other"
+    },
+    {
+     "op": "IsNaN",
+     "dtype": "float",
+     "ms": 1.66,
+     "nodes": 12,
+     "cat": "other"
+    },
+    {
+     "op": "SkipLayerNormalization",
+     "dtype": "float",
+     "ms": 0.57,
+     "nodes": 1,
+     "cat": "other"
+    },
+    {
+     "op": "Gather",
+     "dtype": "float",
+     "ms": 0.25,
+     "nodes": 1,
+     "cat": "other"
+    },
+    {
+     "op": "Reshape",
+     "dtype": "int64",
+     "ms": 0.13,
+     "nodes": 1,
+     "cat": "other"
+    }
+   ]
+  },
+  "unet": {
+   "total_ms": 13821.4,
+   "share": {
+    "int8": 0.8707,
+    "other": 0.0568,
+    "fp32": 0.056,
+    "q/dq": 0.0165,
+    "cast": 0.0
+   },
+   "ms": {
+    "other": 785.63,
+    "cast": 0.07,
+    "fp32": 773.75,
+    "q/dq": 228.33,
+    "int8": 12033.62
+   },
+   "ops": [
+    {
+     "op": "QLinearConv",
+     "dtype": "int8",
+     "ms": 8864.63,
+     "nodes": 40,
+     "cat": "int8"
+    },
+    {
+     "op": "QGemm",
+     "dtype": "int8",
+     "ms": 2459.3,
+     "nodes": 24,
+     "cat": "int8"
+    },
+    {
+     "op": "QLinearMatMul",
+     "dtype": "int8",
+     "ms": 705.22,
+     "nodes": 36,
+     "cat": "int8"
+    },
+    {
+     "op": "MatMul",
+     "dtype": "float",
+     "ms": 257.83,
+     "nodes": 12,
+     "cat": "fp32"
+    },
+    {
+     "op": "FusedConv",
+     "dtype": "float",
+     "ms": 244.0,
+     "nodes": 2,
+     "cat": "fp32"
+    },
+    {
+     "op": "FusedMatMul",
+     "dtype": "float",
+     "ms": 242.11,
+     "nodes": 12,
+     "cat": "fp32"
+    },
+    {
+     "op": "InstanceNormalization",
+     "dtype": "float",
+     "ms": 118.88,
+     "nodes": 25,
+     "cat": "other"
+    },
+    {
+     "op": "DequantizeLinear",
+     "dtype": "int8",
+     "ms": 116.75,
+     "nodes": 113,
+     "cat": "q/dq"
+    },
+    {
+     "op": "QuantizeLinear",
+     "dtype": "float",
+     "ms": 111.58,
+     "nodes": 75,
+     "cat": "q/dq"
+    },
+    {
+     "op": "Add",
+     "dtype": "float",
+     "ms": 87.78,
+     "nodes": 71,
+     "cat": "other"
+    },
+    {
+     "op": "Softmax",
+     "dtype": "float",
+     "ms": 85.79,
+     "nodes": 12,
+     "cat": "other"
+    },
+    {
+     "op": "Mul",
+     "dtype": "float",
+     "ms": 85.72,
+     "nodes": 44,
+     "cat": "other"
+    },
+    {
+     "op": "QuickGelu",
+     "dtype": "float",
+     "ms": 82.43,
+     "nodes": 21,
+     "cat": "other"
+    },
+    {
+     "op": "Erf",
+     "dtype": "float",
+     "ms": 82.35,
+     "nodes": 6,
+     "cat": "other"
+    },
+    {
+     "op": "LayerNormalization",
+     "dtype": "float",
+     "ms": 66.92,
+     "nodes": 18,
+     "cat": "other"
+    },
+    {
+     "op": "Transpose",
+     "dtype": "int8",
+     "ms": 63.86,
+     "nodes": 91,
+     "cat": "other"
+    },
+    {
+     "op": "Split",
+     "dtype": "float",
+     "ms": 32.2,
+     "nodes": 7,
+     "cat": "other"
+    },
+    {
+     "op": "Resize",
+     "dtype": "float",
+     "ms": 23.21,
+     "nodes": 2,
+     "cat": "other"
+    },
+    {
+     "op": "Conv",
+     "dtype": "float",
+     "ms": 22.63,
+     "nodes": 2,
+     "cat": "fp32"
+    },
+    {
+     "op": "Div",
+     "dtype": "float",
+     "ms": 18.93,
+     "nodes": 6,
+     "cat": "other"
+    },
+    {
+     "op": "Transpose",
+     "dtype": "float",
+     "ms": 15.41,
+     "nodes": 7,
+     "cat": "other"
+    },
+    {
+     "op": "Concat",
+     "dtype": "float",
+     "ms": 9.62,
+     "nodes": 7,
+     "cat": "other"
+    },
+    {
+     "op": "Reshape",
+     "dtype": "int8",
+     "ms": 8.21,
+     "nodes": 114,
+     "cat": "other"
+    },
+    {
+     "op": "Gemm",
+     "dtype": "float",
+     "ms": 7.18,
+     "nodes": 11,
+     "cat": "fp32"
+    },
+    {
+     "op": "QLinearConcat",
+     "dtype": "float",
+     "ms": 4.47,
+     "nodes": 1,
+     "cat": "int8"
+    },
+    {
+     "op": "Reshape",
+     "dtype": "float",
+     "ms": 3.41,
+     "nodes": 44,
+     "cat": "other"
+    },
+    {
+     "op": "Unsqueeze",
+     "dtype": "float",
+     "ms": 0.69,
+     "nodes": 9,
+     "cat": "other"
+    },
+    {
+     "op": "Unsqueeze",
+     "dtype": "int64",
+     "ms": 0.12,
+     "nodes": 1,
+     "cat": "other"
+    },
+    {
+     "op": "Cast",
+     "dtype": "int64",
+     "ms": 0.07,
+     "nodes": 1,
+     "cat": "cast"
+    },
+    {
+     "op": "Sin",
+     "dtype": "float",
+     "ms": 0.05,
+     "nodes": 1,
+     "cat": "other"
+    },
+    {
+     "op": "Cos",
+     "dtype": "float",
+     "ms": 0.05,
+     "nodes": 1,
+     "cat": "other"
+    }
+   ]
+  },
+  "vae_decoder": {
+   "total_ms": 9050.24,
+   "share": {
+    "fp32": 0.998,
+    "other": 0.002
+   },
+   "ms": {
+    "other": 18.49,
+    "fp32": 9031.76
+   },
+   "ops": [
+    {
+     "op": "FusedConv",
+     "dtype": "float",
+     "ms": 7271.04,
+     "nodes": 31,
+     "cat": "fp32"
+    },
+    {
+     "op": "Conv",
+     "dtype": "float",
+     "ms": 1760.72,
+     "nodes": 4,
+     "cat": "fp32"
+    },
+    {
+     "op": "Resize",
+     "dtype": "float",
+     "ms": 17.03,
+     "nodes": 3,
+     "cat": "other"
+    },
+    {
+     "op": "Sub",
+     "dtype": "float",
+     "ms": 0.95,
+     "nodes": 1,
+     "cat": "other"
+    },
+    {
+     "op": "Tanh",
+     "dtype": "float",
+     "ms": 0.23,
+     "nodes": 1,
+     "cat": "other"
+    },
+    {
+     "op": "Div",
+     "dtype": "float",
+     "ms": 0.19,
+     "nodes": 1,
+     "cat": "other"
+    },
+    {
+     "op": "Mul",
+     "dtype": "float",
+     "ms": 0.09,
+     "nodes": 1,
+     "cat": "other"
+    }
+   ]
+  }
+ },
+ "e850_dec_int8_t4_c1456_m1539": {
+  "text_encoder": {
+   "total_ms": 562.39,
+   "share": {
+    "int8": 0.8278,
+    "other": 0.1324,
+    "fp32": 0.0283,
+    "q/dq": 0.0114
+   },
+   "ms": {
+    "other": 74.48,
+    "q/dq": 6.42,
+    "int8": 465.56,
+    "fp32": 15.94
+   },
+   "ops": [
+    {
+     "op": "DynamicQuantizeMatMul",
+     "dtype": "float",
+     "ms": 354.04,
+     "nodes": 36,
+     "cat": "int8"
+    },
+    {
+     "op": "MatMulIntegerToFloat",
+     "dtype": "uint8",
+     "ms": 111.52,
+     "nodes": 36,
+     "cat": "int8"
+    },
+    {
+     "op": "QuickGelu",
+     "dtype": "float",
+     "ms": 15.35,
+     "nodes": 12,
+     "cat": "other"
+    },
+    {
+     "op": "LayerNormalization",
+     "dtype": "float",
+     "ms": 12.76,
+     "nodes": 24,
+     "cat": "other"
+    },
+    {
+     "op": "Reshape",
+     "dtype": "float",
+     "ms": 10.94,
+     "nodes": 168,
+     "cat": "other"
+    },
+    {
+     "op": "Transpose",
+     "dtype": "float",
+     "ms": 10.27,
+     "nodes": 48,
+     "cat": "other"
+    },
+    {
+     "op": "Where",
+     "dtype": "bool",
+     "ms": 9.23,
+     "nodes": 12,
+     "cat": "other"
+    },
+    {
+     "op": "Add",
+     "dtype": "float",
+     "ms": 9.11,
+     "nodes": 36,
+     "cat": "other"
+    },
+    {
+     "op": "FusedMatMul",
+     "dtype": "float",
+     "ms": 8.07,
+     "nodes": 12,
+     "cat": "fp32"
+    },
+    {
+     "op": "MatMul",
+     "dtype": "float",
+     "ms": 7.87,
+     "nodes": 12,
+     "cat": "fp32"
+    },
+    {
+     "op": "DynamicQuantizeLinear",
+     "dtype": "float",
+     "ms": 6.42,
+     "nodes": 12,
+     "cat": "q/dq"
+    },
+    {
+     "op": "Softmax",
+     "dtype": "float",
+     "ms": 4.18,
+     "nodes": 12,
+     "cat": "other"
+    },
+    {
+     "op": "IsNaN",
+     "dtype": "float",
+     "ms": 1.62,
+     "nodes": 12,
+     "cat": "other"
+    },
+    {
+     "op": "SkipLayerNormalization",
+     "dtype": "float",
+     "ms": 0.65,
+     "nodes": 1,
+     "cat": "other"
+    },
+    {
+     "op": "Gather",
+     "dtype": "float",
+     "ms": 0.25,
+     "nodes": 1,
+     "cat": "other"
+    },
+    {
+     "op": "Reshape",
+     "dtype": "int64",
+     "ms": 0.11,
+     "nodes": 1,
+     "cat": "other"
+    }
+   ]
+  },
+  "unet": {
+   "total_ms": 13852.35,
+   "share": {
+    "int8": 0.8702,
+    "fp32": 0.0588,
+    "other": 0.0532,
+    "q/dq": 0.0178,
+    "cast": 0.0
+   },
+   "ms": {
+    "other": 737.2,
+    "cast": 0.07,
+    "fp32": 814.2,
+    "q/dq": 246.9,
+    "int8": 12053.97
+   },
+   "ops": [
+    {
+     "op": "QLinearConv",
+     "dtype": "int8",
+     "ms": 8862.82,
+     "nodes": 40,
+     "cat": "int8"
+    },
+    {
+     "op": "QGemm",
+     "dtype": "int8",
+     "ms": 2474.22,
+     "nodes": 24,
+     "cat": "int8"
+    },
+    {
+     "op": "QLinearMatMul",
+     "dtype": "int8",
+     "ms": 712.48,
+     "nodes": 36,
+     "cat": "int8"
+    },
+    {
+     "op": "FusedConv",
+     "dtype": "float",
+     "ms": 270.37,
+     "nodes": 2,
+     "cat": "fp32"
+    },
+    {
+     "op": "MatMul",
+     "dtype": "float",
+     "ms": 264.7,
+     "nodes": 12,
+     "cat": "fp32"
+    },
+    {
+     "op": "FusedMatMul",
+     "dtype": "float",
+     "ms": 249.53,
+     "nodes": 12,
+     "cat": "fp32"
+    },
+    {
+     "op": "DequantizeLinear",
+     "dtype": "int8",
+     "ms": 135.19,
+     "nodes": 113,
+     "cat": "q/dq"
+    },
+    {
+     "op": "QuantizeLinear",
+     "dtype": "float",
+     "ms": 111.71,
+     "nodes": 75,
+     "cat": "q/dq"
+    },
+    {
+     "op": "InstanceNormalization",
+     "dtype": "float",
+     "ms": 93.44,
+     "nodes": 25,
+     "cat": "other"
+    },
+    {
+     "op": "Softmax",
+     "dtype": "float",
+     "ms": 92.47,
+     "nodes": 12,
+     "cat": "other"
+    },
+    {
+     "op": "Mul",
+     "dtype": "float",
+     "ms": 89.03,
+     "nodes": 44,
+     "cat": "other"
+    },
+    {
+     "op": "QuickGelu",
+     "dtype": "float",
+     "ms": 81.38,
+     "nodes": 21,
+     "cat": "other"
+    },
+    {
+     "op": "Add",
+     "dtype": "float",
+     "ms": 80.48,
+     "nodes": 71,
+     "cat": "other"
+    },
+    {
+     "op": "Erf",
+     "dtype": "float",
+     "ms": 68.25,
+     "nodes": 6,
+     "cat": "other"
+    },
+    {
+     "op": "Transpose",
+     "dtype": "int8",
+     "ms": 64.83,
+     "nodes": 91,
+     "cat": "other"
+    },
+    {
+     "op": "LayerNormalization",
+     "dtype": "float",
+     "ms": 60.67,
+     "nodes": 18,
+     "cat": "other"
+    },
+    {
+     "op": "Split",
+     "dtype": "float",
+     "ms": 27.12,
+     "nodes": 7,
+     "cat": "other"
+    },
+    {
+     "op": "Resize",
+     "dtype": "float",
+     "ms": 23.02,
+     "nodes": 2,
+     "cat": "other"
+    },
+    {
+     "op": "Conv",
+     "dtype": "float",
+     "ms": 22.85,
+     "nodes": 2,
+     "cat": "fp32"
+    },
+    {
+     "op": "Div",
+     "dtype": "float",
+     "ms": 18.54,
+     "nodes": 6,
+     "cat": "other"
+    },
+    {
+     "op": "Transpose",
+     "dtype": "float",
+     "ms": 16.36,
+     "nodes": 7,
+     "cat": "other"
+    },
+    {
+     "op": "Concat",
+     "dtype": "float",
+     "ms": 9.45,
+     "nodes": 7,
+     "cat": "other"
+    },
+    {
+     "op": "Reshape",
+     "dtype": "int8",
+     "ms": 7.91,
+     "nodes": 114,
+     "cat": "other"
+    },
+    {
+     "op": "Gemm",
+     "dtype": "float",
+     "ms": 6.74,
+     "nodes": 11,
+     "cat": "fp32"
+    },
+    {
+     "op": "QLinearConcat",
+     "dtype": "float",
+     "ms": 4.46,
+     "nodes": 1,
+     "cat": "int8"
+    },
+    {
+     "op": "Reshape",
+     "dtype": "float",
+     "ms": 3.22,
+     "nodes": 44,
+     "cat": "other"
+    },
+    {
+     "op": "Unsqueeze",
+     "dtype": "float",
+     "ms": 0.77,
+     "nodes": 9,
+     "cat": "other"
+    },
+    {
+     "op": "Unsqueeze",
+     "dtype": "int64",
+     "ms": 0.17,
+     "nodes": 1,
+     "cat": "other"
+    },
+    {
+     "op": "Cast",
+     "dtype": "int64",
+     "ms": 0.07,
+     "nodes": 1,
+     "cat": "cast"
+    },
+    {
+     "op": "Sin",
+     "dtype": "float",
+     "ms": 0.05,
+     "nodes": 1,
+     "cat": "other"
+    },
+    {
+     "op": "Cos",
+     "dtype": "float",
+     "ms": 0.05,
+     "nodes": 1,
+     "cat": "other"
+    }
+   ]
+  },
+  "vae_decoder": {
+   "total_ms": 5258.99,
+   "share": {
+    "int8": 0.9257,
+    "q/dq": 0.0468,
+    "other": 0.0275
+   },
+   "ms": {
+    "other": 144.39,
+    "q/dq": 246.3,
+    "int8": 4868.31
+   },
+   "ops": [
+    {
+     "op": "QLinearConv",
+     "dtype": "int8",
+     "ms": 4852.01,
+     "nodes": 35,
+     "cat": "int8"
+    },
+    {
+     "op": "QuantizeLinear",
+     "dtype": "float",
+     "ms": 153.45,
+     "nodes": 25,
+     "cat": "q/dq"
+    },
+    {
+     "op": "Resize",
+     "dtype": "float",
+     "ms": 128.64,
+     "nodes": 3,
+     "cat": "other"
+    },
+    {
+     "op": "DequantizeLinear",
+     "dtype": "int8",
+     "ms": 92.85,
+     "nodes": 28,
+     "cat": "q/dq"
+    },
+    {
+     "op": "QLinearAdd",
+     "dtype": "int8",
+     "ms": 16.3,
+     "nodes": 7,
+     "cat": "int8"
+    },
+    {
+     "op": "Add",
+     "dtype": "float",
+     "ms": 8.36,
+     "nodes": 3,
+     "cat": "other"
+    },
+    {
+     "op": "Relu",
+     "dtype": "float",
+     "ms": 5.3,
+     "nodes": 3,
+     "cat": "other"
+    },
+    {
+     "op": "Sub",
+     "dtype": "float",
+     "ms": 0.87,
+     "nodes": 1,
+     "cat": "other"
+    },
+    {
+     "op": "Transpose",
+     "dtype": "int8",
+     "ms": 0.72,
+     "nodes": 2,
+     "cat": "other"
+    },
+    {
+     "op": "Tanh",
+     "dtype": "float",
+     "ms": 0.22,
+     "nodes": 1,
+     "cat": "other"
+    },
+    {
+     "op": "Div",
+     "dtype": "float",
+     "ms": 0.18,
+     "nodes": 1,
+     "cat": "other"
+    },
+    {
+     "op": "Mul",
+     "dtype": "float",
+     "ms": 0.09,
+     "nodes": 1,
+     "cat": "other"
+    }
+   ]
+  }
+ }
+}

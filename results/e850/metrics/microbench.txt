@@ -1,0 +1,31 @@
+# 2026-12-12T16:53:06+00:00 e850-96 governor=schedutil
+## cpus 4
+threads 1  copy 5.81 GB/s  triad 4.51 GB/s  (check 118097.0)
+threads 1  fp32 fma 8.0 GFLOP/s  int8 smull+sadalp 10.2 GOP/s  (check 1.34218e+08 -719999972)
+## cpus 0-3
+threads 4  copy 7.93 GB/s  triad 7.81 GB/s  (check 118097.0)
+threads 4  fp32 fma 37.1 GFLOP/s  int8 smull+sadalp 40.6 GOP/s  (check 5.36871e+08 1414967408)
+## cpus 0-7
+threads 8  copy 10.42 GB/s  triad 10.55 GB/s  (check 118097.0)
+threads 8  fp32 fma 59.5 GFLOP/s  int8 smull+sadalp 75.4 GOP/s  (check 1.07374e+09 -1465032480)
+# temps 78000 79000 66000 
+# 2026-12-14T11:47:09+00:00 e850-96 cap 1456000 kHz, mif min 1539000
+## cpus 4
+threads 1  fp32 fma 7.4 GFLOP/s  int8 smull+sadalp 7.4 GOP/s  fp16 fma 23.1 GFLOP/s  (check 1.34218e+08 -879999972 28)
+## cpus 0-3
+threads 4  fp32 fma 31.8 GFLOP/s  int8 smull+sadalp 29.6 GOP/s  fp16 fma 79.9 GFLOP/s  (check 5.36871e+08 774967408 112)
+# 2026-12-14T12:10:53+00:00 note: the 11:47 block ran peak.c with FP16 multiplicand 0 (a += 1*0); its fp16 numbers read about 11% high.
+# peak.c now uses 1e-4 (md5 ac52cdb9). 1 thread on CPU4, uncapped (policy4 2002000 kHz during the runs), three runs:
+## cpus 4
+threads 1  fp32 fma 7.9 GFLOP/s  int8 smull+sadalp 10.2 GOP/s  fp16 fma 28.3 GFLOP/s  (check 1.34218e+08 -879999972 28.25)
+threads 1  fp32 fma 7.9 GFLOP/s  int8 smull+sadalp 10.2 GOP/s  fp16 fma 28.3 GFLOP/s  (check 1.34218e+08 -879999972 28.25)
+threads 1  fp32 fma 7.9 GFLOP/s  int8 smull+sadalp 10.2 GOP/s  fp16 fma 28.3 GFLOP/s  (check 1.34218e+08 -879999972 28.25)
+# 2026-12-14T14:12:04+00:00 note: the FP32 numbers above (every peak.c run before this line, 1/4/8 threads) read low: FP32 is timed first,
+# in the first ~0.1 s of a new thread, before schedutil has raised that thread clock (same loop, timed again in the same
+# process: 14.1 GFLOP/s, not 7.9). INT8 and FP16 run after it and were not affected. 4/8-thread FP32 not re-measured yet.
+# peak.c warms up 0.5 s before timing (md5 5cb88ff2). 1 thread on CPU4, uncapped (policy4 2002000 kHz max), three runs:
+## cpus 4
+threads 1  fp32 fma 14.2 GFLOP/s  int8 smull+sadalp 10.2 GOP/s  fp16 fma 28.3 GFLOP/s  (check 1.34218e+08 -879999972 28.25)
+threads 1  fp32 fma 14.1 GFLOP/s  int8 smull+sadalp 10.2 GOP/s  fp16 fma 28.3 GFLOP/s  (check 1.34218e+08 -879999972 28.25)
+threads 1  fp32 fma 14.2 GFLOP/s  int8 smull+sadalp 10.2 GOP/s  fp16 fma 28.3 GFLOP/s  (check 1.34218e+08 -879999972 28.25)
+# temps 48000 50000 46000  pmic 0 -> 0

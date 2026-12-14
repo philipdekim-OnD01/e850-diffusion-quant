@@ -1,0 +1,2 @@
+A futuristic semiconductor fabrication factory in Seoul
+seed 0, 4 threads on CPUs 0-6 (no taskset), engine ort, text encoder text_encoder/model.dyn-int8.onnx

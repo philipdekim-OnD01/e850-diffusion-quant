@@ -1,0 +1,11 @@
+# NCNN FP16 path (e850/ncnn/export_ncnn.py output) plus what the pipeline needs around it.
+models/sdxs/meta.json
+models/sdxs/tokenizer
+models/sdxs/ncnn/text.ncnn.param
+models/sdxs/ncnn/text.ncnn.bin
+models/sdxs/ncnn/unet.ncnn.param
+models/sdxs/ncnn/unet.ncnn.bin
+models/sdxs/ncnn/vae.ncnn.param
+models/sdxs/ncnn/vae.ncnn.bin
+models/sdxs/text_encoder/model.int4.onnx
+models/sdxs/text_encoder/model.int4g.onnx

@@ -1,0 +1,17 @@
+{
+  "reference": "results/e850/eval/e850-int8-te32",
+  "images": 48,
+  "variants": {
+    "ref": {
+      "dir": "results/e850/eval/e850-int8-te32",
+      "clip": 33.919885794321694
+    },
+    "e850-int8dec-te32": {
+      "dir": "results/e850/eval/e850-int8dec-te32",
+      "psnr": 33.877835401058945,
+      "ssim": 0.9522092175158786,
+      "lpips": 0.01950305321952328,
+      "clip": 33.96819380919138
+    }
+  }
+}

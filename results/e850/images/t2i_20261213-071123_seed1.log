@@ -1,0 +1,4 @@
+prompt: A futuristic semiconductor fabrication factory in Seoul
+  step 1/1: 6.10s
+[seed 1] text 0.77s | unet 6.10s (1 step) | vae 1.66s | total 8.53s (+model load 14.04s) | peak RSS 1805 MB -> results/e850/images/t2i_20261213-071123_seed1.png
+{"unet": "models/sdxs/ncnn/unet.ncnn.param", "vae_decoder": "models/sdxs/ncnn/vae.ncnn.param"}

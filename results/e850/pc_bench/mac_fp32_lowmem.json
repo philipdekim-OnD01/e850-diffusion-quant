@@ -1,0 +1,94 @@
+{
+  "tag": "mac_fp32_lowmem",
+  "system": {
+    "machine": "arm64",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "python": "3.12.14",
+    "cpu_count": 12,
+    "ram_total_gb": 34.36,
+    "ram_available_gb": 11.33,
+    "swap_total_gb": 1.07,
+    "onnxruntime": "1.32.0"
+  },
+  "perf_to_wall": 1797068451.1829956,
+  "config": {
+    "steps": 1,
+    "guidance_scale": 0.0,
+    "sampler": "euler",
+    "seed": 0,
+    "control_scale": null,
+    "threads": 4,
+    "low_mem": true,
+    "arena": false,
+    "opt_level": "all",
+    "prompt": "a photo of an astronaut riding a horse on mars"
+  },
+  "files": {
+    "text_encoder": {
+      "path": "models/sdxs/text_encoder/model.onnx",
+      "mb": 493.61
+    },
+    "unet": {
+      "path": "models/sdxs/unet/model.onnx",
+      "mb": 1264.62
+    },
+    "vae_decoder": {
+      "path": "models/sdxs/vae_decoder/model.onnx",
+      "mb": 5.09
+    }
+  },
+  "load": {
+    "text_encoder": 0.389,
+    "unet": 0.714,
+    "vae_decoder": 0.009
+  },
+  "summary": {
+    "step_median_s": 1.5656054170030984,
+    "step_min_s": 1.5656054170030984,
+    "step_max_s": 1.5656054170030984,
+    "unet_total_s": 1.5656054170030984,
+    "text_s": 0.0645019580006192,
+    "vae_s": 0.3080677499965532,
+    "total_s": 1.9381751250002708,
+    "load_s": 1.1119999999999999,
+    "rss_loaded_mb": 102.105088,
+    "peak_rss_mb": 2746.61376,
+    "peak_text_mb": 921.993216,
+    "peak_unet_mb": 2742.829056,
+    "peak_vae_mb": 1620.62336,
+    "temp_start_c": null,
+    "temp_max_c": null,
+    "throttled": null
+  },
+  "runs": [
+    {
+      "warmup": false,
+      "text_encode": 0.0645019580006192,
+      "unet_steps": [
+        1.5656054170030984
+      ],
+      "unet_total": 1.5656054170030984,
+      "vae_decode": 0.3080677499965532,
+      "total_wo_load": 1.9381751250002708,
+      "total": 3.1119614589988487,
+      "load": {
+        "text_encoder": 0.38855495800089557,
+        "unet": 0.7141775829986727,
+        "vae_decoder": 0.008645666002848884
+      },
+      "peak_rss_mb": {
+        "text": 921.993216,
+        "unet": 2742.829056,
+        "vae": 1620.62336
+      },
+      "temp_c": null,
+      "freq_mhz": null,
+      "marks": {
+        "start": 21234.649687916,
+        "text_end": 21235.11895,
+        "unet_end": 21237.441915625,
+        "end": 21237.761649375
+      }
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+tag,unet,vae_decoder,text_encoder,sampler,steps,threads,runs,step_median_s,unet_total_s,text_s,vae_s,total_s,load_s,rss_loaded_mb,peak_rss_mb,peak_unet_mb,peak_vae_mb,unet_file_mb,temp_start_c,temp_max_c,throttled
+mac_fp32_lowmem,model.onnx,vae_decoder/model.onnx,model.onnx,euler,1,4,1,1.566,1.566,0.065,0.308,1.938,1.112,102.1,2746.6,2742.8,1620.6,1264.62,,,
+mac_int8_lowmem,model.int8-mixed-xup2sc.onnx,vae_decoder/model.onnx,model.dyn-int8.onnx,euler,1,4,1,0.458,0.458,0.016,0.295,0.769,0.453,100.1,1369.5,1369.5,1227.6,351.58,,,

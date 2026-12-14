@@ -1,0 +1,26 @@
+{
+ "text_encoder": {
+  "params_m": 123.132,
+  "conv_gmac": 0.0,
+  "matmul_gmac": 6.649,
+  "matmul_weightfree_gmac": 0.109,
+  "unknown_nodes": 0,
+  "total_gmac": 6.649
+ },
+ "unet": {
+  "params_m": 315.747,
+  "conv_gmac": 133.683,
+  "matmul_gmac": 50.98,
+  "matmul_weightfree_gmac": 4.984,
+  "unknown_nodes": 0,
+  "total_gmac": 184.663
+ },
+ "vae_decoder": {
+  "params_m": 1.223,
+  "conv_gmac": 70.675,
+  "matmul_gmac": 0.0,
+  "matmul_weightfree_gmac": 0.0,
+  "unknown_nodes": 0,
+  "total_gmac": 70.675
+ }
+}

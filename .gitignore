@@ -13,3 +13,8 @@ out/
 photos/
 results_pi/
 e850/isa_probe/isa_probe
+e850/microbench/stream
+e850/microbench/peak
+e850/microbench/ilp
+results/e850/eval_pc_variants/
+results/e850/bench/*.background.txt

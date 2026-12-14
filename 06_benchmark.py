@@ -87,6 +87,7 @@ def main() -> None:
                                 "unet": sampler.peak_between(m["text_end"], m["unet_end"]),
                                 "vae": sampler.peak_between(m["unet_end"], m["end"])},
                 "temp_c": cpu_temp_c(), "freq_mhz": cpu_freq_mhz(),
+                "marks": m,  # perf_counter stage boundaries; + record["perf_to_wall"] = wall time (e850/monitor.py)
             }
             runs.append(run)
             kind = "warmup" if run["warmup"] else f"run {r - args.warmup + 1}"
@@ -117,7 +118,7 @@ def main() -> None:
         "temp_start_c": temp_start, "temp_max_c": max(temps) if temps else None, "throttled": throttled(),
     }
     files = {k: {"path": str(v), "mb": round(onnx_total_size(v) / 1e6, 2)} for k, v in pipe.paths.items()}
-    record = {"tag": args.tag, "system": info, "config": {**cfg, "threads": args.threads, "low_mem": args.low_mem,
+    record = {"tag": args.tag, "system": info, "perf_to_wall": time.time() - time.perf_counter(), "config": {**cfg, "threads": args.threads, "low_mem": args.low_mem,
                                                            "arena": not args.no_arena, "opt_level": args.opt_level,
                                                            "prompt": args.prompt},
               "files": files, "load": load or lazy_load, "summary": summary, "runs": runs}

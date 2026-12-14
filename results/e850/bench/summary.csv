@@ -1,0 +1,37 @@
+tag,unet,vae_decoder,text_encoder,sampler,steps,threads,runs,step_median_s,unet_total_s,text_s,vae_s,total_s,load_s,rss_loaded_mb,peak_rss_mb,peak_unet_mb,peak_vae_mb,unet_file_mb,temp_start_c,temp_max_c,throttled
+e850_int8_baseline,model.int8-mixed-xup2sc.onnx,vae_decoder/model.onnx,model.dyn-int8.onnx,euler,1,4,3,11.517,11.517,0.422,7.883,19.819,6.001,78.0,825.5,745.7,749.7,351.58,58.0,79.0,"trans=23380,13458 state=0,0"
+e850_t1,model.int8-mixed-xup2sc.onnx,vae_decoder/model.onnx,model.dyn-int8.onnx,euler,1,1,10,38.358,38.358,1.434,24.997,64.774,6.047,78.7,898.9,741.8,799.8,351.58,61.0,65.0,"trans=23380,13458 state=0,0"
+e850_t2,model.int8-mixed-xup2sc.onnx,vae_decoder/model.onnx,model.dyn-int8.onnx,euler,1,2,10,19.75,19.75,0.727,13.453,33.939,5.988,78.6,770.6,737.1,726.4,351.58,61.0,74.0,"trans=25962,13458 state=0,0"
+e850_t4,model.int8-mixed-xup2sc.onnx,vae_decoder/model.onnx,model.dyn-int8.onnx,euler,1,4,10,11.839,11.839,0.437,8.109,20.344,5.985,78.7,867.4,744.0,781.4,351.58,60.0,81.0,"trans=27628,14390 state=0,0"
+e850_t6,model.int8-mixed-xup2sc.onnx,vae_decoder/model.onnx,model.dyn-int8.onnx,euler,1,6,10,8.804,8.804,0.317,6.044,15.179,5.932,78.6,852.2,750.5,808.4,351.58,65.0,82.0,"trans=30009,16007 state=1,1"
+e850_t8,model.int8-mixed-xup2sc.onnx,vae_decoder/model.onnx,model.dyn-int8.onnx,euler,1,8,10,7.97,7.97,0.293,5.971,14.252,5.948,78.6,881.1,741.6,795.6,351.58,61.0,85.0,"trans=32701,19151 state=1,1"
+e850_best_t8,model.int8-mixed-xup2sc.onnx,vae_decoder/model.onnx,model.dyn-int8.onnx,euler,1,8,30,8.236,8.236,0.295,5.911,14.475,6.044,78.6,890.5,772.4,890.5,351.58,66.0,85.0,"trans=42498,31434 state=0,0"
+e850_ncnn_t8_c1586_probe,unet.ncnn.param,ncnn/vae.ncnn.param,text.ncnn.param,euler,1,8,3,3.939,3.939,0.389,1.155,5.499,12.181,82.7,1800.1,1784.4,533.0,631.93,60.0,68.0,"trans=140,168 state=0,0"
+e850_ncnn_t8_c1300_probe,unet.ncnn.param,ncnn/vae.ncnn.param,text.ncnn.param,euler,1,8,3,5.698,5.698,0.486,1.786,7.947,19.258,84.4,1826.6,1826.6,628.5,631.93,43.0,54.0,0x0
+e850_ncnn_t8_c1456_probe,unet.ncnn.param,ncnn/vae.ncnn.param,text.ncnn.param,euler,1,8,3,4.953,4.953,0.442,1.762,7.15,16.109,84.7,1826.7,1826.7,630.2,631.93,46.0,56.0,0x0
+e850_ncnn_t8_c1456,unet.ncnn.param,ncnn/vae.ncnn.param,text.ncnn.param,euler,1,8,10,5.028,5.028,0.44,1.768,7.238,16.019,84.7,1827.3,1827.3,591.4,631.93,48.0,58.0,0x0
+e850_ncnn_t8_c1300_m1539_probe,unet.ncnn.param,ncnn/vae.ncnn.param,text.ncnn.param,euler,1,8,3,4.66,4.66,0.486,1.23,6.419,12.125,84.7,1829.4,1829.4,592.8,631.93,44.0,56.0,0x0
+e850_ncnn_t8_c1456_m1539_probe,unet.ncnn.param,ncnn/vae.ncnn.param,text.ncnn.param,euler,1,8,3,4.25,4.25,0.485,1.194,5.933,11.787,84.7,1827.0,1827.0,584.5,631.93,48.0,60.0,0x0
+e850_ncnn_t8_c1456_m1539,unet.ncnn.param,ncnn/vae.ncnn.param,text.ncnn.param,euler,1,8,10,4.26,4.26,0.42,1.23,5.976,11.792,84.8,1827.2,1827.2,582.3,631.93,49.0,61.0,0x0
+e850_ncnn_t4_c1456_m1539,unet.ncnn.param,ncnn/vae.ncnn.param,text.ncnn.param,euler,1,4,10,6.719,6.719,0.739,1.639,9.104,14.628,84.8,1824.2,1824.2,684.0,631.93,57.0,62.0,0x0
+e850_ncnn_te32_t8_c1456_m1539,unet.ncnn.param,ncnn/vae.ncnn.param,model.onnx,euler,1,8,3,4.292,4.292,0.527,1.198,6.016,14.447,84.8,1818.6,1814.7,580.1,631.93,49.0,62.0,0x0
+e850_ncnn_nowino_t8_c1456_m1539,unet.ncnn.param,ncnn/vae.ncnn.param,text.ncnn.param,euler,1,8,3,6.158,6.158,0.416,2.19,8.763,6.839,74.1,881.1,846.2,881.1,631.93,50.0,59.0,0x0
+e850_E01_mixed_xup2sc_c1456_m1539,model.int8-mixed-xup2sc.onnx,vae_decoder/model.onnx,model.dyn-int8.onnx,euler,1,8,3,8.221,8.221,0.338,6.6,15.422,8.791,77.5,872.2,722.4,778.5,351.58,61.0,73.0,"trans=416,320 state=0,0"
+e850_E02_full_c1456_m1539,model.int8-full.onnx,vae_decoder/model.onnx,model.dyn-int8.onnx,euler,1,8,3,8.25,8.25,0.347,6.504,15.095,7.987,77.9,729.0,729.0,696.2,318.21,62.0,72.0,"trans=422,356 state=0,0"
+e850_E03_mixed_noexcl_c1456_m1539,model.int8-mixed.onnx,vae_decoder/model.onnx,model.dyn-int8.onnx,euler,1,8,3,8.124,8.124,0.384,6.674,15.265,7.998,78.0,840.9,759.3,783.6,350.05,61.0,70.0,"trans=428,368 state=0,0"
+e850_E03_full_xup2sc_c1456_m1539,model.int8-full-xup2sc.onnx,vae_decoder/model.onnx,model.dyn-int8.onnx,euler,1,8,3,8.321,8.321,0.357,6.769,15.406,8.174,78.0,798.4,735.0,780.7,319.73,56.0,70.0,"trans=428,368 state=0,0"
+e850_E04_mixed_split_c1456_m1539,model.int8-mixed-split.onnx,vae_decoder/model.onnx,model.dyn-int8.onnx,euler,1,8,3,8.178,8.178,0.345,6.812,15.254,8.276,78.0,860.0,751.7,795.9,350.08,54.0,70.0,"trans=428,368 state=0,0"
+e850_E04_full_split_c1456_m1539,model.int8-full-split.onnx,vae_decoder/model.onnx,model.dyn-int8.onnx,euler,1,8,3,8.271,8.271,0.35,6.699,15.304,8.119,78.0,787.1,733.9,778.5,318.23,54.0,68.0,"trans=428,368 state=0,0"
+e850_E05_te_fp32_c1456_m1539,model.int8-mixed-xup2sc.onnx,vae_decoder/model.onnx,model.onnx,euler,1,8,3,8.178,8.178,0.544,6.925,15.908,9.991,77.4,873.0,753.8,767.9,351.58,54.0,68.0,"trans=428,368 state=0,0"
+e850_E05_te_fp16_c1456_m1539,model.int8-mixed-xup2sc.onnx,vae_decoder/model.onnx,model.fp16.onnx,euler,1,8,3,8.33,8.33,1.628,6.586,16.587,7.381,76.5,812.7,754.6,812.7,351.58,54.0,70.0,"trans=428,368 state=0,0"
+e850_E06_vae_fp16_c1456_m1539,model.int8-mixed-xup2sc.onnx,vae_decoder/model.fp16.onnx,model.dyn-int8.onnx,euler,1,8,3,8.233,8.233,0.368,5.408,13.987,7.4,77.0,1051.6,756.1,1051.6,351.58,60.0,68.0,"trans=428,384 state=0,0"
+e850_E07_vae_int8_c1456_m1539,model.int8-mixed-xup2sc.onnx,vae_decoder/model.int8-full.onnx,model.dyn-int8.onnx,euler,1,8,3,8.728,8.728,0.343,2.99,12.048,7.341,77.0,877.2,738.7,877.2,351.58,59.0,68.0,"trans=428,386 state=0,0"
+e850_E08_arena_on_c1456_m1539,model.int8-mixed-xup2sc.onnx,vae_decoder/model.onnx,model.dyn-int8.onnx,euler,1,8,3,8.223,8.223,0.369,6.561,15.163,7.303,77.0,1079.3,946.2,1077.6,351.58,59.0,68.0,"trans=428,386 state=0,0"
+e850_E09_lowmem_off_c1456_m1539,model.int8-mixed-xup2sc.onnx,vae_decoder/model.onnx,model.dyn-int8.onnx,euler,1,8,3,8.495,8.495,0.362,6.536,15.393,7.359,792.7,1093.9,1087.1,1093.9,351.58,58.0,76.0,"trans=428,390 state=0,0"
+e850_E09_ort_default_c1456_m1539,model.int8-mixed-xup2sc.onnx,vae_decoder/model.onnx,model.dyn-int8.onnx,euler,1,8,3,8.349,8.349,0.336,6.345,15.137,7.409,864.6,1646.9,1646.8,1646.8,351.58,58.0,76.0,"trans=428,404 state=0,0"
+e850_E05_te_int4_c1456_m1539,model.int8-mixed-xup2sc.onnx,vae_decoder/model.onnx,model.int4.onnx,euler,1,8,3,8.172,8.172,0.647,6.651,15.53,7.773,76.5,831.6,754.2,758.7,351.58,54.0,71.0,"trans=428,404 state=0,0"
+e850_E05_te_int4g_c1456_m1539,model.int8-mixed-xup2sc.onnx,vae_decoder/model.onnx,model.int4g.onnx,euler,1,8,3,8.209,8.209,0.635,6.763,15.607,6.314,76.5,824.0,764.5,824.0,351.58,60.0,71.0,"trans=430,416 state=0,0"
+e850_E00_fp32_c1456_m1539,model.onnx,vae_decoder/model.onnx,model.onnx,euler,1,8,3,13.639,13.639,0.557,6.8,21.001,14.945,78.9,1777.7,1777.7,1121.5,1264.62,52.0,68.0,"trans=430,416 state=0,0"
+e850_dec_fp32_t4_c1456_m1539,model.int8-mixed-xup2sc.onnx,vae_decoder/model.onnx,model.dyn-int8.onnx,euler,1,4,3,13.726,13.726,0.53,9.034,23.283,8.536,76.5,844.8,746.7,739.7,351.58,44.0,58.0,"trans=430,416 state=0,0"
+e850_dec_fp16_t4_c1456_m1539,model.int8-mixed-xup2sc.onnx,vae_decoder/model.fp16.onnx,model.dyn-int8.onnx,euler,1,4,3,13.58,13.58,0.534,5.891,19.997,7.225,77.1,1022.7,727.3,1022.7,351.58,53.0,58.0,"trans=430,416 state=0,0"
+e850_dec_int8_t4_c1456_m1539,model.int8-mixed-xup2sc.onnx,vae_decoder/model.int8-full.onnx,model.dyn-int8.onnx,euler,1,4,3,13.608,13.608,0.538,5.341,19.503,7.394,77.3,859.8,756.5,742.4,351.58,52.0,58.0,"trans=430,416 state=0,0"

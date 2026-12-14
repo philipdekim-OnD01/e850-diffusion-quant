@@ -1,0 +1,182 @@
+{
+  "tag": "e850_E06_vae_fp16_c1456_m1539",
+  "system": {
+    "machine": "aarch64",
+    "platform": "Linux-5.10.157-00010-g3b6b9ca51034-dirty-aarch64-with-glibc2.36",
+    "python": "3.11.2",
+    "cpu_count": 8,
+    "board": "Samsung ERD3830 board based on EXYNOS3830",
+    "ram_total_gb": 3.73,
+    "ram_available_gb": 2.95,
+    "swap_total_gb": 1.87,
+    "onnxruntime": "1.32.0"
+  },
+  "perf_to_wall": 1797120495.735833,
+  "config": {
+    "steps": 1,
+    "guidance_scale": 0.0,
+    "sampler": "euler",
+    "seed": 0,
+    "control_scale": null,
+    "threads": 8,
+    "low_mem": true,
+    "arena": false,
+    "opt_level": "all",
+    "prompt": "a photo of an astronaut riding a horse on mars"
+  },
+  "files": {
+    "text_encoder": {
+      "path": "models/sdxs/text_encoder/model.dyn-int8.onnx",
+      "mb": 237.93
+    },
+    "unet": {
+      "path": "models/sdxs/unet/model.int8-mixed-xup2sc.onnx",
+      "mb": 351.58
+    },
+    "vae_decoder": {
+      "path": "models/sdxs/vae_decoder/model.fp16.onnx",
+      "mb": 2.65
+    }
+  },
+  "load": {
+    "text_encoder": 2.124,
+    "unet": 5.069,
+    "vae_decoder": 0.207
+  },
+  "summary": {
+    "step_median_s": 8.233045988999947,
+    "step_min_s": 8.187969428000542,
+    "step_max_s": 8.262874346999524,
+    "unet_total_s": 8.233045988999947,
+    "text_s": 0.3676092859996061,
+    "vae_s": 5.408315444000436,
+    "total_s": 13.987316740000097,
+    "load_s": 7.3999999999999995,
+    "rss_loaded_mb": 77.021184,
+    "peak_rss_mb": 1051.582464,
+    "peak_text_mb": 908.16512,
+    "peak_unet_mb": 756.125696,
+    "peak_vae_mb": 1051.582464,
+    "temp_start_c": 60.0,
+    "temp_max_c": 68.0,
+    "throttled": "trans=428,384 state=0,0"
+  },
+  "runs": [
+    {
+      "warmup": true,
+      "text_encode": 0.37158586099940294,
+      "unet_steps": [
+        8.32982287499999
+      ],
+      "unet_total": 8.32982287499999,
+      "vae_decode": 5.444966836999811,
+      "total_wo_load": 14.146375572999204,
+      "total": 21.891525187000298,
+      "load": {
+        "text_encoder": 2.1237491510000837,
+        "unet": 5.069231467999998,
+        "vae_decoder": 0.2069189900003039
+      },
+      "peak_rss_mb": {
+        "text": 458.79296,
+        "unet": 714.891264,
+        "vae": 925.003776
+      },
+      "temp_c": 68.0,
+      "freq_mhz": 546.0,
+      "marks": {
+        "start": 6809.855143164,
+        "text_end": 6812.500599064,
+        "unet_end": 6826.040367846,
+        "end": 6831.746668351
+      }
+    },
+    {
+      "warmup": false,
+      "text_encode": 0.3558920819996274,
+      "unet_steps": [
+        8.233045988999947
+      ],
+      "unet_total": 8.233045988999947,
+      "vae_decode": 5.408315444000436,
+      "total_wo_load": 13.997253515000011,
+      "total": 20.976421370000025,
+      "load": {
+        "text_encoder": 1.894896140000128,
+        "unet": 4.625548150999748,
+        "vae_decoder": 0.18663201600065804
+      },
+      "peak_rss_mb": {
+        "text": 823.279616,
+        "unet": 753.442816,
+        "vae": 921.219072
+      },
+      "temp_c": 67.0,
+      "freq_mhz": 1456.0,
+      "marks": {
+        "start": 6841.755386936,
+        "text_end": 6844.130696346,
+        "unet_end": 6857.087212201,
+        "end": 6862.731808306
+      }
+    },
+    {
+      "warmup": false,
+      "text_encode": 0.3941809039997679,
+      "unet_steps": [
+        8.262874346999524
+      ],
+      "unet_total": 8.262874346999524,
+      "vae_decode": 4.268917344999863,
+      "total_wo_load": 12.925972595999156,
+      "total": 19.899992382000164,
+      "load": {
+        "text_encoder": 1.9160369150004044,
+        "unet": 4.60762770600013,
+        "vae_decoder": 0.11403058799987775
+      },
+      "peak_rss_mb": {
+        "text": 853.065728,
+        "unet": 756.125696,
+        "vae": 1051.582464
+      },
+      "temp_c": 66.0,
+      "freq_mhz": 1456.0,
+      "marks": {
+        "start": 6872.742317612,
+        "text_end": 6875.187485614,
+        "unet_end": 6888.156842154,
+        "end": 6892.642309994
+      }
+    },
+    {
+      "warmup": false,
+      "text_encode": 0.3676092859996061,
+      "unet_steps": [
+        8.187969428000542
+      ],
+      "unet_total": 8.187969428000542,
+      "vae_decode": 5.431738025999948,
+      "total_wo_load": 13.987316740000097,
+      "total": 20.915262931000143,
+      "load": {
+        "text_encoder": 1.8257918620001874,
+        "unet": 4.6450380800006315,
+        "vae_decoder": 0.14447829599976103
+      },
+      "peak_rss_mb": {
+        "text": 908.16512,
+        "unet": 753.99168,
+        "vae": 921.649152
+      },
+      "temp_c": 67.0,
+      "freq_mhz": 546.0,
+      "marks": {
+        "start": 6902.655216221,
+        "text_end": 6905.011923684,
+        "unet_end": 6917.944365797,
+        "end": 6923.570479152
+      }
+    }
+  ]
+}
